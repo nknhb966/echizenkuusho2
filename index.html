@@ -29,13 +29,10 @@ html, body { overscroll-behavior: none; }
 
 /* ===== カラートークン ===== */
 :root {
-  --bg-panel2: rgba(12, 10, 24, 0.82);
-  --border: rgba(200, 168, 74, 0.18);
   --txt-head: #f0e8d0;
   --txt-body: #ddd4b8;
   --txt-sub: #b8a888;
   --txt-muted: #c8a84a;
-  --accent: #c8a84a;
 
   /* ボタン色トークン（モーダル用） */
   --clr-trigger-bg:  rgba(180, 40, 40, 0.22);
@@ -1124,7 +1121,7 @@ body.scr-on canvas.scr-canvas {
       <div class="ssl-block-btns">
         <!-- 作品展示の作品の「ダウンロード」と「けす」は ↓ の1つの画面で行う -->
         <button class="start-file-btn" id="worksBtn">📦 てんじの さくひんを ダウンロード・けす</button>
-        <!-- せっていを はじめに もどす／この ブラウザの データを ぜんぶ けす（ふるい版の データも） -->
+        <!-- せっていを はじめに もどす／この ブラウザの データを ぜんぶ けす -->
         <button class="start-file-btn" id="resetSettingsBtn">↺ せっていを はじめに もどす</button>
         <button class="start-file-btn danger-btn" id="wipeDataBtn">🧹 この ブラウザの データを ぜんぶ けす</button>
       </div>
@@ -5131,10 +5128,10 @@ function exAnalyzeInk(canvas){
         : { inkLo: base + range * 0.3, inkHi: base + range * 0.8, inkInvert: false };
 }
 
-// 目の前の作品（②③）用のマテリアル。半紙はうっすら白（EXHIBIT_TRACE_PAPER_ALPHA）、
+// 目の前の作品（②③）用のマテリアル。半紙は EXHIBIT_TRACE_PAPER_ALPHA の濃さ（0＝透明）、
 // 墨は元の色のまま灰色に見える濃さ（EXHIBIT_TRACE_INK_ALPHA）で表示する。
 // 画素ごとに「墨らしさ」を明るさから求めて、紙の色・濃さと墨の色・濃さを混ぜる。
-// GPUで行うので、画像を作り直す必要はない。黒い紙に白い字の作品では、紙をうっすら黒にする。
+// GPUで行うので、画像を作り直す必要はない。黒い紙に白い字の作品では、紙の色を黒にする。
 function exMakeTraceMaterial(){
     const uniforms = {
         exInkLo: { value: 0.35 },
@@ -5269,7 +5266,7 @@ function exStartLoading(){
         exSkippedCount = skipped;
         exBuildWorks(loaded);
         // ブラウザに保存してある自分の作品を、展示にもどす（ページを開いて最初の読み込みのときだけ）。
-        // 何段使えるかは画像の数で決まるので、画像のあとで行う。終わるまで START AR は押せない。
+        // 何段使えるかは画像の数で決まるので、画像のあとで行う。終わるまで START AR・START VR は押せない。
         if(!exStoreRestored){
             exStoreRestored = true;
             await exRestoreUserWorks();
@@ -6076,7 +6073,7 @@ function exEnsureScene(){
     exRoot.add(exRayDot);
 
     // --- ②③ で目の前に置く作品（展示中の作品とは別の調整用オブジェクト）---
-    // 半紙はうっすら白、墨は灰色で表示する。奥に書いた線も透けて見えるよう深度は書き込まない。
+    // 半紙は透明、墨は灰色で表示する。奥に書いた線も透けて見えるよう深度は書き込まない。
     exAdjMesh = new THREE.Mesh(exUnitPlane, exMakeTraceMaterial());
     exAdjMesh.renderOrder = 2;
     exAdjMesh.visible = false;
@@ -8294,7 +8291,7 @@ function exhibitOnSessionEnd(){
     });
     // ページを開いたとき：作品展示が「しない」なのに「共有」が のこっていたら「独立」に（まえの「共有」は おぼえておく）
     if(!exhibitEnabled && exShareMode === "shared") exShareOffForNoExhibit();
-    // 「する」の端末では、ページを開いたらすぐ読み込みを始める（終わるまで START AR は押せない）
+    // 「する」の端末では、ページを開いたらすぐ読み込みを始める（終わるまで START AR・START VR は押せない）
     // VR を使わない端末（スマホ・タブレット・PC）では読み込まない（作品展示は VR だけ。必要になったら画面版の処理が読み込む）
     if(exhibitEnabled && exNeedsLoad(false) && scrDeviceKindSync() === "xr") exStartLoading();
     refresh();
@@ -8714,6 +8711,7 @@ function vrEnvTick(){
 //       （右ドラッグ・Alt＋ドラッグは いつでも まわす。Shift＋ホイールで かたむける）。どれも モデルの中心のまわりを回る
 //   ・下のボタン … 色・もどす・おてほん・ギャラリーは、VR と同じ関数を呼ぶ。「おわる」は もちかえる（fin）へ
 // 作品展示（展示・なぞり書き・QR・共有）は VR だけ。画面版では使わない。
+// 「さくひんてんじを みる」（scrView）は 画面版の中の 見るだけの モード。works の作品を 輪に並べて 見て回る（viewStart）。
 // ほかの処理との接点：
 //   reconcileInputSources() … XR セッションがなく画面版のときは scrFrame() で仮想のコントローラーをつなぐ
 //   onARSessionStart()      … 画面版でも、入ったときに こていの解除・お手本を消す を行う
@@ -9470,7 +9468,6 @@ function scrOnMove(e){
         } else if(scrOrbit === "pan"){
             scrMoveView(dx, dy, 0);
         }
-        return;
     }
     // 2本指（scrOrbit "touch"）は位置を覚えるだけ。動く・ひねるは scrFrame() で1フレームに1回
 }
@@ -10171,8 +10168,8 @@ async function kvSave(){
 })();
 
 // ===== スタート画面：端末に合わせて入口を出し分ける =====
-// VR の端末：START AR だけ（「画面で かく」は出さない）
-// スマホ・タブレット・PC：大きな「かきはじめる」だけ。VR 用の作品展示の設定はたたんでおく（管理する人がひらける）
+// VR の端末：START AR と、VR が使えれば START VR（「画面で かく」「さくひんてんじを みる」は出さない）
+// スマホ・タブレット・PC：大きな「かきはじめる」と「さくひんてんじを みる」。VR 用の作品展示の設定はたたんでおく（管理する人がひらける）
 (function(){
     const ss = document.getElementById("startScreen");
     const startBtn = document.getElementById("screenStartBtn");
@@ -10204,7 +10201,7 @@ async function kvSave(){
 })();
 
 // =====================================================================
-// ===== おわる（もちかえる）：ふつうの VR（START AR）と画面版 =====
+// ===== おわる（もちかえる）：ふつうの VR（START AR・START VR）と画面版 =====
 // VR の「B ながおし」／画面版の「🏁 おわる」で、次の3つから選ぶ（作品展示が動いているあいだは使わない）。
 //   もちかえる   … 書いた線の範囲に合わせて画像にし、線を消して、できた画像と QR を出す。「おわる」で最初から。
 //                  画面版は「がぞうを ほぞん」も（スマホは共有メニューから写真へ、PC はダウンロード）
@@ -11912,7 +11909,7 @@ async function exClearOwnWhere(test){
 //            しゅうじモード）を はじめに もどす。受け取りQRの設定（GAS の URL・合言葉）も けすかは 聞く。さくひんは けさない。
 //            （端末の しるし・共有に まだ おくれていない「けす」は のこす。ほかの かく道具の せっていは おぼえていない）
 // データ   … この ブラウザに しまった さくひん（のこした さくひん・てんじの さくひん・3D・共有の作品の ひかえ）を
-//            ふるい版の 分も ふくめて ぜんぶ けす（IndexedDB を まるごと）。けすと ふるい版の index.html でも また ひらける。
+//            ぜんぶ けす（IndexedDB を まるごと）。
 // どちらも おわったら ページを よみこみなおす。
 // =====================================================================
 (function(){
@@ -11932,7 +11929,7 @@ async function exClearOwnWhere(test){
         const n3 = galUserItems().length;
         const nt = (await exDbRun("readonly", st => st.count())) || 0;
         if(!confirm("この ブラウザに ほぞんした データを ぜんぶ けします。\n" +
-                    `・のこした さくひん ${n3}こ\n・てんじの さくひん ${nt}まい（3D も ふくむ）\n・ふるい版の データ\n` +
+                    `・のこした さくひん ${n3}こ\n・てんじの さくひん ${nt}まい（3D も ふくむ）\n` +
                     "共有の展示に出した作品は、ほかの端末からは きえません。せっていは けしません。\n" +
                     "けした データは もとに もどせません（さきに「ダウンロード」で 手もとに のこせます）。\nよろしいですか？")) return;
         if(!confirm("ほんとうに ぜんぶ けしますか？")) return;
