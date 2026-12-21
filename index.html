@@ -769,6 +769,16 @@ html, body { overscroll-behavior: none; }
 }
 #startScreen.scr-primary #screenStartBtn:hover { transform: scale(1.03); }
 #startScreen:not(.scr-primary) #screenStartBtn { display: none; }
+/* さくひんてんじを みる（スマホ・タブレット・PC：かきはじめる の下に。VR の端末では出さない） */
+#viewStartBtn {
+  display: block; width: 100%; padding: 14px 20px;
+  font-size: 17px; font-weight: 400; font-family: 'Zen Antique Soft', 'Noto Serif JP', serif; font-synthesis: none; letter-spacing: 0.12em;
+  border-radius: 50px; cursor: pointer; color: #f3ead2;
+  background: linear-gradient(135deg, #1b2140, #3c4a7a, #1b2140); border: 1px solid rgba(200,168,74,0.6);
+  transition: transform 0.15s;
+}
+#viewStartBtn:hover { transform: scale(1.03); }
+#startScreen:not(.scr-primary) #viewStartBtn { display: none; }
 #startScreen.scr-primary #arButtonSlot,
 #startScreen.scr-primary #openGuideBtn { display: none; }
 #openScreenGuideBtn { display: none; }
@@ -779,6 +789,15 @@ html, body { overscroll-behavior: none; }
 
 /* 画面版で書いているあいだ */
 body.scr-on { position: fixed; inset: 0; overscroll-behavior: none; }
+/* さくひんてんじを みる：書く道具は出さず、下に 作品の数・読み込みのようすを出す */
+body.scr-view #scrUI .scr-bottom, body.scr-view #scrUI .scr-ink { display: none; }
+#scrUI .scr-view-cap {
+  position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  padding: 8px 16px; border-radius: 20px; background: rgba(20,18,30,0.72); color: #f3ead2;
+  font: 700 14px 'Noto Serif JP', sans-serif; letter-spacing: 0.08em; white-space: nowrap; pointer-events: none;
+}
+body:not(.scr-view) #scrUI .scr-view-cap { display: none; }
+body.scr-view .scr-help-draw, body:not(.scr-view) .scr-help-view { display: none; }
 /* 背景は透明なキャンバスの下に敷く（くろ・しろ どちらの墨も見える、和紙のような色） */
 body.scr-on canvas.scr-canvas {
   position: fixed; left: 0; top: 0; display: block;
@@ -985,6 +1004,7 @@ body.scr-on canvas.scr-canvas {
     </div>
     <div id="arButtonSlot" style="width:100%;"></div>
     <button id="screenStartBtn">✍️ 画面で かく（スマホ・タブレット・PC版）</button>
+    <button id="viewStartBtn">🖼️ さくひんてんじを みる</button>
     <!-- いまの設定（作品展示・共有・QR）を1行で。QRコードの する／しない は、受け取りQRの設定がある端末だけ ここに出す -->
     <div id="mainStatus" class="main-status" hidden>
       <div class="ms-line" id="msLine"></div>
@@ -1384,6 +1404,7 @@ THE SOFTWARE.</pre></details>
   <div class="scr-toast" id="scrToast" aria-live="polite"></div>
   <div class="scr-pop" id="scrPalette" hidden></div>
   <div class="scr-pop" id="scrGallery" hidden></div>
+  <div class="scr-view-cap" id="scrViewCap" aria-live="polite"></div>
   <div class="scr-bottom">
     <button type="button" class="scr-btn scr-tool" id="scrColorBtn"><span class="scr-ico"><span class="scr-swatch" id="scrSwatch"></span></span><span class="scr-lbl">いろ</span></button>
     <button type="button" class="scr-btn scr-tool" id="scrUndoBtn"><span class="scr-ico">↩️</span><span class="scr-lbl">もどす</span></button>
@@ -1434,8 +1455,15 @@ THE SOFTWARE.</pre></details>
 <!-- ===== モーダル（画面での つかいかた） ===== -->
 <div id="scrHelpModal" class="ex-modal" role="dialog" aria-modal="true" aria-labelledby="scrHelpTitle">
   <div class="qrs-inner">
-    <h3 id="scrHelpTitle">画面での つかいかた</h3>
-    <ul class="scr-help">
+    <h3 id="scrHelpTitle"><span class="scr-help-draw">画面での つかいかた</span><span class="scr-help-view">さくひんてんじの みかた</span></h3>
+    <ul class="scr-help scr-help-view">
+      <li><b>見わたす</b>：1本ゆびで なぞると、その場で まわりを 見わたせる（マウスは ドラッグ）</li>
+      <li><b>うごく</b>：2本ゆびで 上下左右に うごかすと、絵が ゆびに ついてくる。2本ゆびで ひろげると 前へ、ちぢめると うしろへ うごく（マウスは 中ボタン か Shift＋ドラッグで 上下左右、ホイールで 前後）。さくひんの 輪の 外へは 出ない</li>
+      <li><b>📱 みまわす</b>（スマホ・タブレット）：スマホの 向きを かえると、まわりが 見える。もういちど おすと とまる</li>
+      <li><b>🔄 してん</b>：はじめの 場所と 向きに もどる</li>
+      <li>見るだけで、かくことは できません（かくときは メニューの「かきはじめる」）</li>
+    </ul>
+    <ul class="scr-help scr-help-draw">
       <li><b>かく</b>：1本ゆびで なぞる（マウスは 左ボタン）。ペンなら つよく おすと 線が ふとく なる</li>
       <li><b>はらい</b>：さいごに さっと ふりぬいて はなすと「はらい」が でる。とめて はなすと その場で おわる</li>
       <li><b>うごく</b>：2本ゆびで 上下左右に うごかすと、絵が ゆびに ついてくる。2本ゆびで ひろげると 前へ、ちぢめると うしろへ うごく。かく ところも いっしょに うごく（マウスは 中ボタン か Shift＋ドラッグで 上下左右、ホイールで 前後）。「🔄 してん」で もとの 場所に もどる</li>
@@ -4126,7 +4154,8 @@ function updateColor(){
 
 function render(){
     reconcileInputSources();
-    vrEnvTick();   // VR の景色（START VR のときだけ）
+    vrEnvTick();   // VR の景色（START VR・さくひんてんじを みる）
+    viewTick();    // さくひんてんじを みる（PC・スマホ）
 
     // textGroupの行列がNaN/Infinityに汚染されていたら原点にリセットして自己修復する。
     // （万一の行列破損で「描いても見えない／リプレイも見えない」状態が永続するのを防ぐ）
@@ -8653,7 +8682,7 @@ renderer.xr.addEventListener("sessionend", exhibitOnSessionEnd);
 // =====================================================================
 // ===== VR で はじめる（START VR）と VR の景色 =====
 // Quest などの VR の端末では、START AR の下に START VR を出す。VR では まわりの部屋は見えず、VR の景色の中で書く。
-// 作品展示・もちかえる なども AR と同じように使える。
+// 作品展示・もちかえる なども AR と同じように使える。「さくひんてんじを みる」（PC・スマホ）でも この景色を出す。
 // 座標は AR と同じ（入ったときの目の位置が原点の "local"）。床の高さは "local-floor" から求める。
 // 景色：上は藍色の空、目の高さと床は 和紙のような色（くろ・しろ どちらの墨も見える）。
 //       床に 作品展示の円と同じ大きさの 金の輪。金色の粒が ゆっくり舞う。
@@ -8905,6 +8934,15 @@ const SCR_HOME = new THREE.Vector3(0, 0, 0);   // カメラのもとの位置（
 const SCR_TWIST_START = THREE.MathUtils.degToRad(10);  // ひねりは、これだけひねってから回しはじめる（動かす・ピンチのときの誤動作よけ）
 const SCR_MOVE_SIDE = 1.0;              // 動ける範囲：書く面の中心が、はじめの位置から 左右・上下 これだけ（m）
 const SCR_MOVE_DEPTH = 1.5;             // 動ける範囲：同じく 前後（m）
+// さくひんてんじを みる（作品の輪の中を見て回る。座標は VR と同じく 入ったときの目の位置が原点、輪の中心も原点）
+const VIEW_HOME = new THREE.Vector3(0, 0.3, 1.0);   // はじめの場所：輪の中心の 1m 後ろ・目の高さの 30cm 上
+const VIEW_PITCH = THREE.MathUtils.degToRad(-5);     // はじめの向き：向こう側の作品を 少し見下ろす
+const VIEW_PITCH_MAX = THREE.MathUtils.degToRad(80); // 上下に 見わたせる角度
+const VIEW_MOVE_R = 2.0;                // 動ける範囲：輪の中心から（作品の輪は 半径 EXHIBIT_RADIUS）
+const VIEW_Y_MIN = -1.0, VIEW_Y_MAX = 1.2;   // 動ける範囲：高さ（目の高さから m）
+const VIEW_REF_DIST = 2.5;              // 2本指で動くとき、この距離にある物が 指についてくる
+const VIEW_FLOOR_Y = -1.6;              // 床（目の高さから m）。3段のときの下の段も 床の上に来る
+const VIEW_ZOOM_MIN = 0.65;             // たて長の画面では 少し広く映す（横に見える はばが せまくなりすぎないよう）
 const SCR_WHEEL_TWIST = 0.0025;         // PC：Shift＋ホイールでひねる速さ（rad／ホイールの量）
 const SCR_GYRO_TAU = 0.05;              // みまわす：向きの手ぶれをならす時定数（秒）
 const SCR_GYRO_POLE = THREE.MathUtils.degToRad(75);    // みまわす：これより真上・真下を向いているあいだは、左右・かたむきを止める
@@ -8957,6 +8995,10 @@ let scrHarai = null;             // { v, t0, tPrev, frames, dist }
 let scrOrbit = null;             // null | "rotate"（まわす）| "pan"（上下左右に動く）| "touch"（2本指）
 let scrOrbitId = null;           // "rotate"・"pan" の指・マウス
 let scrRotateOn = false;         // 「🔁 まわす」が光っている（1本指で まわす）
+let scrView = false;             // さくひんてんじを みる（書かない。1本指で 見わたす）
+let scrViewYaw = 0, scrViewPitch = 0;   // さくひんてんじを みる：指で 見わたした向き（左右・上下）
+let viewSaved = null;            // さくひんてんじを みる あいだ かくした物の表示（もどすため）
+let viewLaidFor = null;          // 並べた作品（読み込みなおしたら 並べなおす）
 let scrTouchLock = false;        // 2本指の操作のあと、指を全部離すまで書かない
 let scrPinchMid = { x: 0, y: 0 }, scrPinchDist = 0;
 let scrPinchAng = 0, scrTwistAcc = 0, scrTwistOn = false;
@@ -8976,6 +9018,7 @@ const scrNdc = new THREE.Vector2();
 const scrPlane = new THREE.Plane();
 const scrTmpV = new THREE.Vector3();
 const scrV1 = new THREE.Vector3(), scrV2 = new THREE.Vector3();
+const scrE1 = new THREE.Euler();
 const scrQ1 = new THREE.Quaternion(), scrQ2 = new THREE.Quaternion();
 const scrEul = new THREE.Euler();
 const SCR_AX = new THREE.Vector3(1, 0, 0), SCR_AY = new THREE.Vector3(0, 1, 0), SCR_AZ = new THREE.Vector3(0, 0, 1);
@@ -8998,6 +9041,7 @@ const scrEl = {
     replay: document.getElementById("scrReplayBtn"),
     gyro: document.getElementById("scrGyroBtn"),
     rotate: document.getElementById("scrRotateBtn"),
+    viewCap: document.getElementById("scrViewCap"),
     help: document.getElementById("scrHelpModal")
 };
 const scrShown = { undo: null, ink: -1, inkEmpty: null, color: "", guide: null, galSel: null };
@@ -9113,6 +9157,14 @@ function scrApplyCamera(){
 // 画面を基準にまわす（「🔁 まわす」の1本指・2本指のひねり・右ドラッグ・Shift＋ホイール）。視点が「書く面の中心」のまわりを回る
 //   ax：画面の横の線まわり ／ ay：画面の縦の線まわり ／ az：画面の奥へ向かう線まわり（どれもカメラが回る角度）
 function scrRotateView(ax, ay, az){
+    if(scrView){
+        // さくひんてんじ：その場で 見わたす（左右は 真上の軸まわりで 地平線が かたむかない。上下は VIEW_PITCH_MAX まで）
+        scrViewYaw += ay;
+        scrViewPitch = THREE.MathUtils.clamp(scrViewPitch + ax, -VIEW_PITCH_MAX, VIEW_PITCH_MAX);
+        scrBaseQuat.setFromEuler(scrE1.set(scrViewPitch, scrViewYaw, 0, "YXZ"));
+        scrCamDirty = true;
+        return;
+    }
     const q = scrComposeQuat(scrQ1);
     scrV1.set(0, 0, -SCR_DIST).applyQuaternion(q).add(scrBasePos);      // 回る中心（書く面の中心）
     q.multiply(scrQ2.setFromAxisAngle(SCR_AY, ay));
@@ -9137,6 +9189,14 @@ function scrMoveView(dx, dy, fwd){
     const k = scrPxToM();
     const q = scrComposeQuat(scrQ1);
     scrBasePos.add(scrV1.set(-dx * k, dy * k, -fwd).applyQuaternion(q));
+    if(scrView){
+        // さくひんてんじ：作品の輪の内側（中心から VIEW_MOVE_R）と、高さ VIEW_Y_MIN〜VIEW_Y_MAX の中だけ
+        const r = Math.hypot(scrBasePos.x, scrBasePos.z);
+        if(r > VIEW_MOVE_R){ scrBasePos.x *= VIEW_MOVE_R / r; scrBasePos.z *= VIEW_MOVE_R / r; }
+        scrBasePos.y = THREE.MathUtils.clamp(scrBasePos.y, VIEW_Y_MIN, VIEW_Y_MAX);
+        scrCamDirty = true;
+        return;
+    }
     scrV1.set(0, 0, -SCR_DIST).applyQuaternion(scrBaseQuat).add(scrBasePos);   // 書く面の中心
     scrV2.copy(scrV1);
     scrV2.x = THREE.MathUtils.clamp(scrV2.x, scrHomeTarget.x - SCR_MOVE_SIDE, scrHomeTarget.x + SCR_MOVE_SIDE);
@@ -9146,16 +9206,17 @@ function scrMoveView(dx, dy, fwd){
     scrCamDirty = true;
 }
 
-// 画面の1px が 書く面の上で何 m か
+// 画面の1px が 書く面（さくひんてんじでは VIEW_REF_DIST 先）の上で何 m か
 function scrPxToM(){
-    const visH = 2 * SCR_DIST * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / scrFitZoom;
+    const d = scrView ? VIEW_REF_DIST : SCR_DIST;
+    const visH = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / scrFitZoom;
     return visH / Math.max(1, window.innerHeight);
 }
 
 // ピンチで 指の間が prev → d になったときに 前へ進む量（少しずつなら、書く面の上の絵が 指の広がりと同じ倍率に見える。
 // ひろげて もどすと、もとの位置に もどる）
 function scrPinchForward(prev, d){
-    return SCR_DIST * Math.log(d / prev);
+    return (scrView ? VIEW_REF_DIST : SCR_DIST) * Math.log(d / prev);
 }
 
 // 指・マウスを動かした量（px）→ 回す角度。画面の短いほうの幅で約180°
@@ -9176,6 +9237,10 @@ function scrSetProjection(cam, w, h, zoom){
 function scrComputeFit(){
     let cw = SCR_FIT_DEFAULT, ch = SCR_FIT_DEFAULT;
     scrShiftY = 0;
+    if(scrView){
+        scrFitZoom = THREE.MathUtils.clamp(Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), VIEW_ZOOM_MIN, 1);
+        return;
+    }
     const b = scrGuideBounds();
     if(b){
         cw = Math.max(b.w, 0.2);
@@ -9205,8 +9270,15 @@ function scrGuideBounds(){
 
 // もとの視点にもどす（みまわす中なら、いまのスマホの向きを あらためて正面にする）
 function scrResetView(){
-    scrBaseQuat.identity();
-    scrBasePos.copy(SCR_HOME);
+    if(scrView){
+        scrViewYaw = 0;
+        scrViewPitch = VIEW_PITCH;
+        scrBaseQuat.setFromEuler(scrE1.set(VIEW_PITCH, 0, 0, "YXZ"));
+        scrBasePos.copy(VIEW_HOME);
+    } else {
+        scrBaseQuat.identity();
+        scrBasePos.copy(SCR_HOME);
+    }
     scrGyroRef = null;
     scrGyroTgt.y = scrGyroTgt.x = scrGyroTgt.z = 0;
     scrGyroD.y = scrGyroD.x = scrGyroD.z = 0;
@@ -9395,7 +9467,7 @@ function scrPinchMove(){
     // ひねり（「🔁 まわす」のときだけ）：はっきりひねってから かたむけはじめる（画面の上で右回りにひねると、絵も右回り）
     const da = scrWrapAngle(ang - scrPinchAng);
     scrPinchAng = ang;
-    if(scrRotateOn){
+    if(scrRotateOn && !scrView){
         if(scrTwistOn) scrRotateView(0, 0, da);
         else if(Math.abs(scrTwistAcc += da) > SCR_TWIST_START) scrTwistOn = true;
     }
@@ -9775,9 +9847,12 @@ function scrUpdateUI(now){
 
 
 // ===== 入る・もどる =====
-function scrEnter(){
+// view：さくひんてんじを みる（書かない。作品の輪と VR の景色を出す）
+function scrEnter(view){
     if(screenMode || renderer.xr.isPresenting) return;
     screenMode = true;
+    scrView = !!view;
+    document.body.classList.toggle("scr-view", scrView);
     const session = ++scrSession;
     document.getElementById("startScreen").style.display = "none";
     document.body.classList.add("scr-on");
@@ -9794,9 +9869,14 @@ function scrEnter(){
     scrDrawPos.copy(scrHomeTarget);
     scrEl.gyro.hidden = !scrGyroSupported();
     scrEl.gyro.classList.remove("on");
-    scrSetRotate(false);
+    scrSetRotate(scrView);   // さくひんてんじ：1本指で 見わたす
     scrRefreshButtons();
     const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if(scrView){
+        scrToast(touch ? "1本ゆびで 見わたす ／ 2本ゆびで うごく" : "ドラッグで 見わたす ／ ホイールで 前後に うごく", 3500);
+        viewStart();
+        return;
+    }
     scrToast(touch ? "1本ゆびで かく ／ 2本ゆびで うごく" : "ドラッグで かく ／ ホイールで 前後に うごく", 3500);
     // VR に入ったときと同じ準備（こていの解除・ギャラリーのお手本・お手本の自動再生）。default.json を読み終えてから
     defaultFilesReady.then(() => {
@@ -9816,6 +9896,9 @@ function scrEnter(){
 
 function scrExit(){
     if(!screenMode) return;
+    if(scrView) viewStop();
+    scrView = false;
+    document.body.classList.remove("scr-view");
     scrGyroDisable();
     scrReleaseAll();
     scrUpPending = false; scrGapState = 0; scrHarai = null;
@@ -9844,6 +9927,65 @@ function scrExit(){
     camera.updateMatrixWorld(true);
     renderer.setPixelRatio(1);   // メニューの裏では ふつうの解像度で描く
     resize();
+}
+
+// ===== さくひんてんじを みる（PC・スマホ）=====
+// 作品展示と同じ並べ方で、works フォルダの作品だけを 輪に並べる（来場者が共有した作品・この端末の作品は出さない）。
+// 書いた線・お手本は かくし、VR の景色を出す。メニューにもどると もとにもどす
+function viewStart(){
+    viewSaved = { ink: textGroup.visible, guide: guideMesh ? guideMesh.visible : null };
+    textGroup.visible = false;
+    if(guideMesh) guideMesh.visible = false;
+    vrEnvEnsure();
+    vrEnv.group.visible = true;
+    vrFloorY = VIEW_FLOOR_Y;
+    vrEnvPrevT = 0;
+    viewLaidFor = null;
+    scrEl.viewCap.textContent = "";
+    if(exNeedsLoad(false)) exStartLoading();
+}
+
+function viewStop(){
+    if(viewSaved){
+        textGroup.visible = viewSaved.ink;
+        if(guideMesh && viewSaved.guide !== null) guideMesh.visible = viewSaved.guide;
+        viewSaved = null;
+    }
+    if(vrEnv) vrEnv.group.visible = false;
+    vrFloorY = null;
+    exHideAll();
+    for(const w of exUserWorks) if(w.group) w.group.visible = true;
+    viewLaidFor = null;
+}
+
+// 輪の中心・向き・目の高さを 原点にして、works フォルダの作品だけを並べる
+function viewLayout(){
+    exCenter.set(0, 0, 0);
+    exForward.set(0, 0, -1);
+    exEyeY = 0;
+    const users = exUserWorks;
+    exUserWorks = [];
+    try { exLayout(); } finally { exUserWorks = users; }
+    for(const w of exUserWorks) if(w.group) w.group.visible = false;
+    exHideAll();
+    exMsgUntil = 0;
+    exSetCircleDim(false);
+    exCircleGroup.visible = true;
+    exRoot.visible = true;
+    viewLaidFor = exImageWorks;
+}
+
+// 毎フレーム：読み込みが終わったら並べ、下に 作品の数・読み込みのようすを出す
+function viewTick(){
+    if(!scrView) return;
+    let text;
+    if(exLoadStatus === "loading") text = `さくひんを よみこみ中…（${exLoadedCount}まい）`;
+    else if(exImageWorks.length === 0) text = exLoadStatus === "error" ? "さくひんを よみこめませんでした" : "まだ さくひんが ありません";
+    else {
+        if(viewLaidFor !== exImageWorks) viewLayout();
+        text = `さくひんてんじ　${exImageWorks.length}まい`;
+    }
+    if(scrEl.viewCap.textContent !== text) scrEl.viewCap.textContent = text;
 }
 
 // ===== ボタンのイベント =====
@@ -9908,7 +10050,8 @@ function scrExit(){
     if(kind === "unknown" && navigator.xr && typeof navigator.xr.isSessionSupported === "function"){
         navigator.xr.isSessionSupported("immersive-ar").then(ok => { if(ok) apply(false); }).catch(() => { });
     }
-    startBtn.addEventListener("click", scrEnter);
+    startBtn.addEventListener("click", () => scrEnter(false));
+    document.getElementById("viewStartBtn").addEventListener("click", () => scrEnter(true));
     vrBtn.addEventListener("click", () => {
         const show = !ss.classList.contains("scr-show-vr");
         ss.classList.toggle("scr-show-vr", show);
