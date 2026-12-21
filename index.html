@@ -83,11 +83,13 @@ html, body { overscroll-behavior: none; }
   text-shadow: 0 0 18px rgba(200,168,74,0.35);
 }
 
+/* 右手の説明が せまくならないように、たてに ならべる */
 .guide-cols {
   display: flex;
+  flex-direction: column;
   gap: 16px;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
 }
 .ctrl-panel {
   display: flex;
@@ -95,13 +97,11 @@ html, body { overscroll-behavior: none; }
   align-items: flex-start;
   gap: 14px;
   flex: 1;
-  max-width: 600px;
+  width: 100%;
+  max-width: 760px;
 }
 
 .guide-lead { text-align: center; font-size: 13px; color: var(--txt-sub); margin: -6px 0 12px; }
-/* 右手の説明が せまくならないように、たてに ならべる */
-.guide-cols { flex-direction: column; align-items: center; }
-.guide-cols > .ctrl-panel { width: 100%; max-width: 760px; }
 
 .ctrl-panel h4 {
   display: none;
@@ -390,13 +390,6 @@ html, body { overscroll-behavior: none; }
 @media (max-width: 360px) {
   .ssl-preset-btn { white-space: normal; min-width: 0; padding: 10px 4px; font-size: 12px; line-height: 1.35; }
 }
-.ssl-preset-btn .sub {
-  display: block;
-  font-size: 10px;
-  font-weight: 600;
-  opacity: 0.7;
-  margin-top: 2px;
-}
 /* スライダーに有効/無効トグルが付く行は、右端にトグル用の列を足す */
 .start-slider-block .ssl-row.has-toggle {
   grid-template-columns: auto auto 1fr auto;
@@ -498,7 +491,7 @@ html, body { overscroll-behavior: none; }
 /* ひらいたときは、区切り線の下からはじめる（かんたん設定の枠の下線と重ならないように） */
 .ssl-preset.details-open { border-bottom: 1px solid rgba(200,168,74,0.18); }
 .ssl-preset:not(.details-open) { border-bottom: none; padding-bottom: 6px; }
-/* 「さくひんてんじ の せってい」の枠 */
+/* 「管理用の せってい」の枠 */
 .start-slider-block.ssl-exhibit { padding-top: 10px; padding-bottom: 12px; }
 .start-slider-block .ssl-block-lbl { margin: 2px 0 4px; }
 .start-slider-block .ssl-block-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
@@ -660,7 +653,7 @@ html, body { overscroll-behavior: none; }
 .ex-modal .qrs-btns { display: flex; gap: 10px; margin-top: 8px; }
 .ex-modal .qrs-primary { background: rgba(200,168,74,0.22); border-color: rgba(200,168,74,0.7); color: #fff1c8; }
 
-.ex-modal .clr-choice { display: block; width: 100%; padding: 14px 12px; font-size: 15px; margin-top: 6px; }
+.ex-modal .clr-choice { display: block; width: 100%; padding: 14px 12px; font-size: 15px; margin-top: 6px; white-space: normal; }   /* 長い ボタンの文字は 折り返す（スマホで はみ出さない） */
 .ex-modal .clr-danger { border-color: rgba(220,70,70,0.6); color: #fca5a5; background: rgba(180,40,40,0.18); }
 .ex-modal .clr-danger:hover { background: rgba(180,40,40,0.30); border-color: rgba(240,90,90,0.8); }
 .ex-modal .clr-note { font-size: 12px; line-height: 1.7; color: var(--txt-sub); margin: 6px 2px 12px; }
@@ -693,7 +686,7 @@ html, body { overscroll-behavior: none; }
 .ex-modal .wk-range .wk-r { font-weight: 700; min-width: 5.5em; }
 .ex-modal .wk-range .wk-n { font-size: 12px; color: var(--txt-sub); }
 .ex-modal .clr-choice:disabled { opacity: 0.4; cursor: default; }
-.start-file-btn.start-wide-btn { width: 100%; flex: none; white-space: normal; line-height: 1.5; }   /* のこした さくひん */
+.start-file-btn.start-wide-btn { width: 100%; flex: none; white-space: normal; line-height: 1.5; }   /* さくひんの ファイル */
 
 #guideModalClose:hover {
   background: rgba(200, 168, 74, 0.18);
@@ -706,7 +699,7 @@ html, body { overscroll-behavior: none; }
   .start-controls { width: min(500px, 92vw); }
   .start-deco .dl, .start-deco .dr { width: 44px; }
 
-  /* コントローラーガイド：横並びだと潰れるので縦積みにする */
+  /* コントローラーガイド：せまい画面では 余白・文字を 小さくする */
   #guideModalInner {
     width: 96vw;
     min-height: 0;
@@ -716,15 +709,13 @@ html, body { overscroll-behavior: none; }
   #controllerGuide { padding: 8px 2px 10px; }
   #controllerGuide h3 { font-size: 15px; margin-bottom: 10px; }
 
-  .guide-cols { flex-direction: column; align-items: stretch; gap: 6px; }
+  .guide-cols { align-items: stretch; gap: 6px; }
 
   /* コントローラー画像を上、その説明を下に縦並び（行→列） */
   .ctrl-panel {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    max-width: 100%;
-    width: 100%;
   }
 
   /* 画像は中央に、説明は横幅いっぱいに */
@@ -867,7 +858,6 @@ body.scr-on canvas.scr-canvas {
 #scrUI .scr-lbl { font-size: 11px; font-weight: 700; white-space: nowrap; letter-spacing: 0.02em; }
 #scrUI .scr-tool.on, #scrUI .scr-pill.on { background: rgba(160,120,30,0.85); border-color: rgba(240,210,120,0.95); }
 #scrUI .scr-pill[hidden] { display: none; }
-#scrUI .scr-tool.armed { background: rgba(170,35,35,0.88); border-color: #f87171; }
 #scrUI .scr-swatch {
   width: 22px; height: 22px; border-radius: 50%; background: #111;
   border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
@@ -922,7 +912,6 @@ body.scr-on canvas.scr-canvas {
 .fin-tm { margin: 6px 0 0; font-size: 10px; line-height: 1.4; color: rgba(200,190,160,0.6); }
 .fin-tm[hidden] { display: none; }
 .ex-modal .clr-choice[hidden], .ex-modal .clr-note[hidden] { display: none; }
-.ex-modal .clr-choice { white-space: normal; }   /* 長い ボタンの文字は 折り返す（スマホで はみ出さない） */
 .ex-modal .fin-gal-note { text-align: center; margin: 10px 2px 0; color: #c8e0b8; }
 .ex-modal .fin-gal-note:empty { display: none; }
 .fin-result .qrs-btns .start-file-btn { min-width: 0; white-space: normal; line-height: 1.4; }
@@ -1036,10 +1025,10 @@ body.scr-on canvas.scr-canvas {
       <div class="ssl-preset">
         <span class="ssl-preset-lbl">かんたん設定</span>
         <div class="ssl-preset-btns">
-          <button class="ssl-preset-btn" id="presetBeginner" data-preset="beginner">🔰 ビギナー</button>
-          <button class="ssl-preset-btn" id="presetStandard" data-preset="standard">🖌️ スタンダード</button>
-          <button class="ssl-preset-btn" id="presetCreator" data-preset="creator">🎨 クリエイター</button>
-          <button class="ssl-preset-btn" id="presetSuper" data-preset="super">🚀 スーパークリエイター</button>
+          <button class="ssl-preset-btn" data-preset="beginner">🔰 ビギナー</button>
+          <button class="ssl-preset-btn" data-preset="standard">🖌️ スタンダード</button>
+          <button class="ssl-preset-btn" data-preset="creator">🎨 クリエイター</button>
+          <button class="ssl-preset-btn" data-preset="super">🚀 スーパークリエイター</button>
         </div>
         <button type="button" class="ssl-details-toggle" id="presetDetailsToggle" aria-expanded="false" aria-controls="presetDetails">
           <span class="ssl-details-sign" aria-hidden="true">▼</span><span class="ssl-details-text">くわしい設定を ひらく</span>
@@ -1098,10 +1087,6 @@ body.scr-on canvas.scr-canvas {
         <button class="start-file-btn" id="moveRotateToggle" style="min-width:11em;">🔒 しない</button>
       </div>
       <div class="ssl-row">
-        <span class="ssl-lbl">おてほんの文字</span>
-        <button class="start-file-btn" id="defaultTextToggle" style="min-width:8em;">✒️ ひょうじする</button>
-      </div>
-      <div class="ssl-row">
         <span class="ssl-lbl">リピート（Aながおし）</span>
         <button class="start-file-btn" id="repeatToggle" style="min-width:8em;">🚫 しない</button>
       </div>
@@ -1117,11 +1102,10 @@ body.scr-on canvas.scr-canvas {
     <!-- 管理用の設定は、どの端末でも はじめは たたんでおく（管理する人が ひらける。体験する人が まちがえて さわらないように） -->
     <button type="button" class="start-file-btn" id="scrVrSettingsBtn">⚙️ 管理用の せってい（受け取りQR・さくひんてんじ など）を ひらく</button>
 
-    <!-- ===== さくひんてんじ の せってい（①さくひんてんじ ②てんじのきょうゆう ③QRコード ④ダウンロード ⑤ぜんぶけす）===== -->
+    <!-- ===== 管理用の せってい（設定する順に：受け取りQR → さくひんてんじ → てんじの きょうゆう → てんじの さくひん → リセット・けす）===== -->
     <div class="start-slider-block ssl-exhibit">
       <span class="ssl-preset-lbl ssl-block-lbl">管理用の せってい</span>
-      <!-- 設定する順に：受け取りQR → さくひんてんじ → てんじの きょうゆう → てんじの さくひん -->
-      <div class="ssl-row ssl-qrsetup" id="qrRow">
+      <div class="ssl-row ssl-qrsetup">
         <span class="ssl-lbl">受け取りQR</span>
         <button class="start-file-btn" id="openQrSettingsBtn">⚙️ 受け取りQRの設定</button>
         <div class="ssl-warn" id="qrSetupStatus"></div>
@@ -1132,7 +1116,7 @@ body.scr-on canvas.scr-canvas {
         <button class="start-file-btn" id="exhibitToggle" style="min-width:8em;">🚫 しない</button>
         <div class="ssl-warn" id="exhibitStatus"></div>
       </div>
-      <div class="ssl-row" id="shareRow">
+      <div class="ssl-row">
         <span class="ssl-lbl">てんじの きょうゆう</span>
         <button class="start-file-btn" id="shareToggle" style="min-width:8em;">🏠 独立</button>
         <div class="ssl-warn" id="shareStatus"></div>
@@ -1415,6 +1399,15 @@ THE SOFTWARE.</pre></details>
   <div class="scr-toast" id="scrToast" aria-live="polite"></div>
   <div class="scr-pop" id="scrPalette" hidden></div>
   <div class="scr-pop" id="scrGallery" hidden></div>
+  <div class="scr-bottom">
+    <button type="button" class="scr-btn scr-tool" id="scrColorBtn"><span class="scr-ico"><span class="scr-swatch" id="scrSwatch"></span></span><span class="scr-lbl">いろ</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrUndoBtn"><span class="scr-ico">↩️</span><span class="scr-lbl">もどす</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrRotateBtn" aria-pressed="false"><span class="scr-ico">🔁</span><span class="scr-lbl">まわす</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrClearBtn"><span class="scr-ico">🏁</span><span class="scr-lbl">おわる</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrGuideBtn" hidden><span class="scr-ico">📜</span><span class="scr-lbl">おてほん</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrGalleryBtn"><span class="scr-ico">🖼️</span><span class="scr-lbl">ギャラリー</span></button>
+    <button type="button" class="scr-btn scr-tool" id="scrReplayBtn" hidden><span class="scr-ico">▶️</span><span class="scr-lbl">もういちど</span></button>
+  </div>
   <!-- さくひんてんじを みる：下の列（まんなか・作品の数・キービジュアル）と、キービジュアルの枠・大きさ -->
   <div class="scr-view-bar">
     <button type="button" class="scr-btn scr-pill" id="scrCenterBtn">⊙ まんなか</button>
@@ -1425,16 +1418,8 @@ THE SOFTWARE.</pre></details>
   <div class="kv-panel" id="kvPanel" hidden>
     <button type="button" class="scr-btn scr-pill" data-kv="a3">A3 たて</button>
     <button type="button" class="scr-btn scr-pill" data-kv="web">Web 16:9</button>
+    <button type="button" class="scr-btn scr-pill" id="kvPresetBtn">✨ おすすめ</button>
     <button type="button" class="scr-btn scr-pill" id="kvSaveBtn">💾 ほぞん</button>
-  </div>
-  <div class="scr-bottom">
-    <button type="button" class="scr-btn scr-tool" id="scrColorBtn"><span class="scr-ico"><span class="scr-swatch" id="scrSwatch"></span></span><span class="scr-lbl">いろ</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrUndoBtn"><span class="scr-ico">↩️</span><span class="scr-lbl">もどす</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrRotateBtn" aria-pressed="false"><span class="scr-ico">🔁</span><span class="scr-lbl">まわす</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrClearBtn"><span class="scr-ico">🏁</span><span class="scr-lbl">おわる</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrGuideBtn" hidden><span class="scr-ico">📜</span><span class="scr-lbl">おてほん</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrGalleryBtn"><span class="scr-ico">🖼️</span><span class="scr-lbl">ギャラリー</span></button>
-    <button type="button" class="scr-btn scr-tool" id="scrReplayBtn" hidden><span class="scr-ico">▶️</span><span class="scr-lbl">もういちど</span></button>
   </div>
 </div>
 
@@ -1718,8 +1703,6 @@ const interp = new THREE.Vector3();
 const tempVec1 = new THREE.Vector3();
 const tempVec2 = new THREE.Vector3();
 
-// ===== 描き始め補正 =====
-
 // ===== フェード =====
 let releaseFade = 0;
 let releaseActive = false;
@@ -1731,8 +1714,6 @@ let releaseDist      = 0;   // 払いで進んだ累計距離（m）
 
 // ===== 書道拡張パラメータ =====
 let smoothVelocity = 0;
-let strokeAngle = 0;
-let strokeAngleY = 0;
 const VELOCITY_SMOOTH = 0.15;
 
 // ===== 筆圧モデル（トリガー平滑化） =====
@@ -1803,7 +1784,6 @@ let replayFrameCount = 0;
 
 // ===== お手本（default.json）=====
 let defaultGalleryData = null;
-let showDefaultText = true; // セッション開始時にお手本の文字を表示するか（トグルボタンで変更）。ロード時のデフォルトは表示する
 // お手本（ガイド）の不透明度（0=透明〜1=不透明）。半透明の見本として表示する。
 const DEFAULT_TEXT_OPACITY = 0.3;
 const MAX_USER_GALLERY = 8;   // のこした さくひん：8こ（お手本は べつ）
@@ -1813,11 +1793,8 @@ let galRecalled = null;       // よびだした さくひん { id, hash }（つ
 let textGroup = new THREE.Group();
 textGroup.matrixAutoUpdate = false;
 
-// ===== オブジェクト境界 =====
-const bbMin = new THREE.Vector3();
-const bbMax = new THREE.Vector3();
-const bbCenter = new THREE.Vector3();
-let bbDirty = true;
+// ===== 絵の中心 =====
+const stampBox = new THREE.Box3();   // 線を囲む箱を求めるときの使い回し（drawingCenterLocal・boxAddStamp）
 
 // ===== 初期化 =====
 let defaultFilesReady = Promise.resolve(); // 画面版：default.json の読み込み完了を待つため
@@ -1866,21 +1843,8 @@ function init(){
     });
 }
 
-// ===== default.json / default.png の事前読み込み =====
+// ===== default.json の事前読み込み =====
 async function loadDefaultFiles(){
-    let defaultThumbnail = null;
-    try {
-        const pngRes = await fetch("./default.png");
-        if(pngRes.ok){
-            const blob = await pngRes.blob();
-            defaultThumbnail = await new Promise(resolve => {
-                const reader = new FileReader();
-                reader.onload = e => resolve(e.target.result);
-                reader.readAsDataURL(blob);
-            });
-        }
-    } catch(e) { /* default.png なし */ }
-
     try {
         const res = await fetch("./default.json");
         if(!res.ok) return;
@@ -1910,32 +1874,13 @@ async function loadDefaultFiles(){
             count: order.length,
             matrices: savedMatrices,
             colors: savedColors,
-            strokeBoundaries: Array.isArray(json.strokeBoundaries) ? json.strokeBoundaries : [],
-            thumbnail: defaultThumbnail || createDefaultThumbnailDataURL()
+            strokeBoundaries: Array.isArray(json.strokeBoundaries) ? json.strokeBoundaries : []
         };
 
         console.log("default.json 読み込み完了");
     } catch(e) {
         console.warn("default.json の読み込みに失敗:", e);
     }
-}
-
-// ===== デフォルトサムネイルのプレースホルダー生成 =====
-function createDefaultThumbnailDataURL(){
-    const canvas = document.createElement("canvas");
-    canvas.width = 128; canvas.height = 128;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#e8f4ff";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.strokeStyle = "#78bfff";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(4, 4, 120, 120);
-    ctx.fillStyle = "#4a90d9";
-    ctx.font = "bold 48px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("書", 64, 64);
-    return canvas.toDataURL("image/png");
 }
 
 // ===== AR セッション開始時の処理 =====
@@ -1945,21 +1890,9 @@ function onARSessionStart(){
     lockTapCount = 0;
     if(brushGroup) brushGroup.visible = true;
 
-    if(!defaultGalleryData) return;
-    // お手本は ギャラリーに入れない（ギャラリーは のこした さくひん だけ）。
-    //   お手本は 右スティックの押し込み・画面版の「おてほん」・自動再生で出す（defaultGalleryData を直接使う）
-
-    // お手本（ガイド）は編集対象外の独立レイヤー。表示ONなら毎回アニメ再生し、
-    // OFFなら消す。独立レイヤーなので、再入室時に残っている自分の線は消えない。
-    // （白紙で始めたいときはトグルOFF。お手本はスティック押し込みでいつでも呼べる）
-    // 作品展示ONのときは自動再生しない（作品選択の邪魔になるため。描画中はスティック押し込みで呼べる）
-    // 画面版（作品展示を使わない）では、作品展示の設定にかかわらず自動再生する
-    if(showDefaultText && (!exhibitEnabled || screenMode)){
-        startGuideReplay();
-        currentGalleryIndex = -1;   // お手本は ギャラリーの枠では ない
-    } else {
-        clearGuide();
-    }
+    // お手本は自動では出さない（VR は右スティックの押し込み、画面版は「おてほん」で出す）。
+    // お手本は独立レイヤーなので、消しても 残っている自分の線は消えない
+    clearGuide();
 }
 
 // ===== お手本（ガイド）レイヤー =====
@@ -2742,8 +2675,6 @@ function createInkSystem(){
     instancedMesh.instanceMatrix.needsUpdate = true;
 }
 
-// ===== インクシステム再初期化 =====
-// ===== Gamepad =====
 // ===== トリガー値の取得 =====
 function getTriggerValue(index){
     return gamepad ? gamepad.buttons[index]?.value || 0 : 0;
@@ -2813,10 +2744,6 @@ function clearAll(){
     // これにより保存時に焼き込んだワールド座標が、そのままの見た目で描画される。
     textGroup.matrix.identity();
     textGroup.updateMatrixWorld(true);
-
-    bbMin.set(+Infinity, +Infinity, +Infinity);
-    bbMax.set(-Infinity, -Infinity, -Infinity);
-    bbDirty = true;
 
     stampIndex = 0;
     instancedMesh.count = 0;
@@ -3001,7 +2928,6 @@ function undoLastStroke(){
     if(stampIndex < totalStampLimit) totalLimitNotified = false;
 
     hasLast = false;
-    bbDirty = true;
     needsUpdate = true;
 }
 
@@ -3025,7 +2951,7 @@ function checkUndo(){
     }
 
     if(suppressBButton){
-        // グリップ＋Bで回転中：Bの既存機能（Undo／全消去）は発火させない。
+        // グリップ＋Bで回転中：Bの通常の機能（Undo／全消去）は発火させない。
         // ホールド状態を消し、prevBUndoPressedを更新して離した瞬間の誤Undoも防ぐ。
         bBtnHoldStart = 0;
         bBtnLongFired = false;
@@ -3087,7 +3013,6 @@ function loadDrawing(index){
 
     // 視点正面へ再配置（保存時の位置や立ち位置に依存せず同じ場所に出す）
     placeGroupInFrontOfViewer(computeMatricesCenter(data.matrices.slice(0, data.count)));
-    bbDirty = true;
 
     currentGalleryIndex = index;
     updateStickGauge();
@@ -3095,9 +3020,6 @@ function loadDrawing(index){
 
 // ===== 描画開始 =====
 function startNewDrawing(){
-    bbMin.set(+Infinity, +Infinity, +Infinity);
-    bbMax.set(-Infinity, -Infinity, -Infinity);
-
     pos.setFromMatrixPosition(rightController.matrixWorld);
     tempVec1.copy(pos);
     textGroup.worldToLocal(tempVec1);
@@ -3110,8 +3032,6 @@ function startNewDrawing(){
 
     strokeBeginTime = performance.now();
     smoothVelocity = 0;
-    strokeAngle = 0;
-    strokeAngleY = 0;
     // プライミング：平滑化トリガーを生値×プライミング率まで即座に引き上げる。
     // 初動だけ素早く反応し、以降の強弱は筆圧モデルの平滑化がそのまま効く。
     smoothTrigger = Math.max(smoothTrigger,
@@ -3175,11 +3095,7 @@ function draw(){
     const sizeLerp = 1 - Math.pow(1 - lerpPerFrame, 1 / steps);
 
     tempVec2.subVectors(tempVec1, lastPos);
-    if(tempVec2.length() > 0.0001){
-        strokeAngle = Math.atan2(tempVec2.x, tempVec2.z);
-        strokeAngleY = Math.atan2(tempVec2.y, Math.sqrt(tempVec2.x*tempVec2.x + tempVec2.z*tempVec2.z));
-        lastMoveDir.copy(tempVec2).normalize();
-    }
+    if(tempVec2.length() > 0.0001) lastMoveDir.copy(tempVec2).normalize();
 
     for(let i = 1; i <= steps; i++){
         const t = i/steps;
@@ -3201,7 +3117,7 @@ function draw(){
         if(fxNoPileSkip(dist, size)) return;                // 墨を かさねない：このフレームは置かない
         lastSize = size;
         fxStamped(size);
-        stamp(interp, size, strokeAngle, strokeAngleY);
+        stamp(interp, size);
     }
     lastMoveDir.subVectors(tempVec1, lastPos).normalize();
     lastPos.copy(tempVec1);
@@ -3316,7 +3232,7 @@ function handleLockedFeedback(){
 }
 
 // ===== スタンプ =====
-function stamp(position, size, angleY = 0, angleX = 0){
+function stamp(position, size){
     dummy.position.copy(position);
     dummy.rotation.set(0, 0, 0);
     dummy.scale.set(size, size * 0.6, size);
@@ -3324,10 +3240,6 @@ function stamp(position, size, angleY = 0, angleX = 0){
     dummy.updateMatrix();
 
     if(!appendStamp(dummy.matrix, currentColor)) return;
-
-    bbMin.min(position);
-    bbMax.max(position);
-    bbDirty = true;
     needsUpdate = true;
 }
 
@@ -3384,11 +3296,7 @@ function releaseStroke(){
     const steps = Math.min(Math.max(1, Math.floor(dist / STEP_DISTANCE)), 40);
 
     // 進行方向を更新（払いのカーブにも追従する）
-    if(tempVec2.length() > 0.0005){
-        strokeAngle  = Math.atan2(tempVec2.x, tempVec2.z);
-        strokeAngleY = Math.atan2(tempVec2.y, Math.sqrt(tempVec2.x*tempVec2.x + tempVec2.z*tempVec2.z));
-        lastMoveDir.copy(tempVec2).normalize();
-    }
+    if(tempVec2.length() > 0.0005) lastMoveDir.copy(tempVec2).normalize();
 
     // 1フレームで45%収束する減衰をステップ数に分配（draw()と同じ考え方）
     const sizeLerp = 1 - Math.pow(1 - 0.45, 1 / steps);
@@ -3402,7 +3310,7 @@ function releaseStroke(){
             releaseActive = false;
             return;
         }
-        stamp(interp, size, strokeAngle, strokeAngleY);
+        stamp(interp, size);
         lastSize = size;
     }
     lastPos.copy(tempVec1);
@@ -3539,9 +3447,6 @@ function fxStampShaped(p, size, long, short){
     dummy.scale.set(size * (1 + long), size * (1 - short), size);
     dummy.updateMatrix();
     if(!appendStamp(dummy.matrix, currentColor)) return;
-    bbMin.min(p);
-    bbMax.max(p);
-    bbDirty = true;
     needsUpdate = true;
 }
 
@@ -3737,57 +3642,41 @@ function fxHaneStep(){
         if(t >= 1){ fxHaneEnd(); return; }
         const size = releaseStartSize * Math.pow(1 - t, h.sharp);
         if(size < endSize){ fxHaneEnd(); return; }
-        stamp(h.tip, size, strokeAngle, strokeAngleY);
+        stamp(h.tip, size);
         lastSize = size;
     }
     lastPos.copy(h.tip);
 }
 
-// ===== オブジェクトの境界計算 =====
-function recomputeBoundingBox(){
-    bbMin.set(+Infinity, +Infinity, +Infinity);
-    bbMax.set(-Infinity, -Infinity, -Infinity);
-
-    const m = new THREE.Matrix4();
-    const p = new THREE.Vector3();
-    const s = new THREE.Vector3();
-    const q = new THREE.Quaternion();
-
-    const count = instancedMesh.count;
-
-    for(let i = 0; i < count; i++){
-        instancedMesh.getMatrixAt(i, m);
-        m.decompose(p, q, s);
-        const r = Math.max(s.x, s.y, s.z);
-
-        const min = p.clone().addScalar(-r);
-        const max = p.clone().addScalar(r);
-
-        bbMin.min(min);
-        bbMax.max(max);
+// ===== 絵の中心 =====
+// 書いた線すべて（焼き込み済みも含む）を囲む箱のまん中（textGroup のローカル座標）。履歴から読む。
+// 線がなければ false。VR の「絵をまわす」と画面版の「まわす」の中心に使う
+function drawingCenterLocal(out){
+    stampBox.makeEmpty();
+    for(let i = 0; i < stampIndex; i++){
+        const p = histStart + i;
+        boxAddStamp(histPagesM[(p / HIST_PAGE) | 0], (p % HIST_PAGE) * 16);
     }
-
-    // スタンプが1つも無い場合、bbMin/bbMaxはInfinityのままになり
-    // bbCenterがNaNになる。その状態で回転を行うとtextGroupの行列が
-    // NaNに汚染され、以降すべての描画が見えなくなる（=書けない/リプレイも見えない）。
-    // 空のときは原点を中心とみなして安全側に倒す。
-    if(count === 0 || !isFinite(bbMin.x) || !isFinite(bbMax.x)){
-        bbMin.set(0, 0, 0);
-        bbMax.set(0, 0, 0);
-    }
-
-    bbCenter.addVectors(bbMin, bbMax).multiplyScalar(0.5);
+    if(stampBox.isEmpty()) return false;
+    stampBox.getCenter(out);
+    return true;
 }
 
-// ===== 回転中心更新 =====
-function updateBBCenterIfNeeded(){
-    if(!bbDirty) return;
-    if(!isFinite(bbMin.x) || !isFinite(bbMax.x)){
-        bbMin.set(0, 0, 0);
-        bbMax.set(0, 0, 0);
-    }
-    bbCenter.addVectors(bbMin, bbMax).multiplyScalar(0.5);
-    bbDirty = false;
+// 行列（e の o 番目から16個）のスタンプを stampBox に入れる（位置 ± いちばん大きい拡大率）
+function boxAddStamp(e, o){
+    const x = e[o + 12], y = e[o + 13], z = e[o + 14];
+    const r = Math.sqrt(Math.max(
+        e[o]     * e[o]     + e[o + 1] * e[o + 1] + e[o + 2]  * e[o + 2],
+        e[o + 4] * e[o + 4] + e[o + 5] * e[o + 5] + e[o + 6]  * e[o + 6],
+        e[o + 8] * e[o + 8] + e[o + 9] * e[o + 9] + e[o + 10] * e[o + 10]));
+    if(!isFinite(x) || !isFinite(y) || !isFinite(z) || !isFinite(r)) return;
+    const b = stampBox;
+    if(x - r < b.min.x) b.min.x = x - r;
+    if(y - r < b.min.y) b.min.y = y - r;
+    if(z - r < b.min.z) b.min.z = z - r;
+    if(x + r > b.max.x) b.max.x = x + r;
+    if(y + r > b.max.y) b.max.y = y + r;
+    if(z + r > b.max.z) b.max.z = z + r;
 }
 
 // ===== 移動・回転 =====
@@ -3796,6 +3685,7 @@ let prevControllerPos = new THREE.Vector3();
 let prevControllerQuat = new THREE.Quaternion();   // 回転を向き連動にするための前フレーム姿勢
 let smoothedPanDelta = new THREE.Vector3();         // パンの弧つき・手ぶれを抑える平滑化デルタ
 let smoothedRotDelta = new THREE.Quaternion();      // 回転のカクつき・手ぶれを抑える平滑化デルタ
+const rotCenterLocal = new THREE.Vector3();         // まわす中心（textGroup のローカル。ジェスチャ開始時に決める）
 
 // パン：感度1.5。デルタを平滑化して弧・手ぶれを抑える
 const panSensitivity = 1.5;
@@ -3813,7 +3703,7 @@ const _IDENTITY_QUAT = new THREE.Quaternion(); // 無回転（感度スケーリ
 // ===== グリップ閾値 =====
 const GRIP_PAN_THRESHOLD = 0.15;
 
-// グリップ＋A/B での移動・回転中は、A/Bの既存機能（墨色・リプレイ・Undo・全消去）を抑制する。
+// グリップ＋A/B での移動・回転中は、A/Bの通常の機能（墨色・リプレイ・Undo・全消去）を抑制する。
 // handleRotationAndPan() が毎フレーム先頭で設定し、updateColor()/checkUndo() が参照する。
 let suppressAButton = false;
 let suppressBButton = false;
@@ -3848,7 +3738,7 @@ function handleRotationAndPan(){
         return;
     }
 
-    // 移動・回転を行うフレームでは、押している側のボタンの既存機能を抑制する。
+    // 移動・回転を行うフレームでは、押している側のボタンの通常の機能を抑制する。
     // さらにラッチを立て、ボタンを完全に離すまで通常機能をロックする。
     if(mode === "pan"){    suppressAButton = true; abGestureLatchA = true; }
     if(mode === "rotate"){ suppressBButton = true; abGestureLatchB = true; }
@@ -3866,11 +3756,9 @@ function handleRotationAndPan(){
         smoothedPanDelta.set(0,0,0);
         smoothedRotDelta.copy(_IDENTITY_QUAT); // 平滑化を無回転からやり直す
         rotationActive = true;
-        if(bbDirty){
-            recomputeBoundingBox();
-            updateBBCenterIfNeeded();
-            bbDirty = false;
-        }
+        // まわす中心：書いた線すべての箱のまん中。線がなければ原点
+        // （NaN が textGroup の行列に入ると、以後なにも見えなくなるため）
+        if(!drawingCenterLocal(rotCenterLocal)) rotCenterLocal.set(0, 0, 0);
         return;
     }
 
@@ -3903,8 +3791,8 @@ function handleRotationAndPan(){
         smoothedRotDelta.slerp(_deltaQuat, ROT_SMOOTH);
         smoothedRotDelta.normalize();
 
-        // 回転中心（バウンディングボックス中心）のワールド座標
-        const worldCenter = bbCenter.clone().applyMatrix4(textGroup.matrixWorld);
+        // 回転中心のワールド座標
+        const worldCenter = rotCenterLocal.clone().applyMatrix4(textGroup.matrixWorld);
 
         // NaN/Infinity ガード（textGroup の行列を汚染して全描画が消えるのを防ぐ）
         if(!isFinite(worldCenter.x) || !isFinite(worldCenter.y) || !isFinite(worldCenter.z) ||
@@ -4103,7 +3991,7 @@ function updateColor(){
         aBtnWarnFired = false;
         prevAPressed = pressed;
     } else if(suppressAButton){
-        // グリップ＋Aで移動中：Aの既存機能（墨色トグル／リプレイ）は発火させない。
+        // グリップ＋Aで移動中：Aの通常の機能（墨色トグル／リプレイ）は発火させない。
         // ホールド状態を消し、prevAPressedを更新して離した瞬間の誤トグルも防ぐ。
         aBtnHoldStart = 0;
         aBtnLongFired = false;
@@ -4188,11 +4076,10 @@ function render(){
        !isFinite(textGroup.matrix.elements[0])){
         textGroup.matrix.identity();
         textGroup.updateMatrixWorld(true);
-        bbDirty = true;
     }
 
     // 作品展示：展示物の配置・表示更新と ①作品選択／②作品調整／③描画 の入力処理。
-    //   true のフレームは、既存の入力処理（描画・色・取り消し・ギャラリー・固定化など）を丸ごと止める。
+    //   true のフレームは、ふつうの入力処理（描画・色・取り消し・ギャラリー・固定化など）を丸ごと止める。
     const exhibitBlocksInput = exhibitUpdate() || finUpdate(); // おわる（もちかえる）の画面を出しているあいだも止める
     ctrlMissingTick();   // 右コントローラーが見つからないときの案内（VR）
     checkShujiGesture(); // しゅうじモードの切りかえ（右グリップ＋右トリガー＋B 10回）。いつでも受け付ける
@@ -4212,69 +4099,68 @@ function render(){
     suppressAButton = false;
     suppressBButton = false;
 
-    // 作品展示：ここから既存の入力処理。①②中（と③に入った直後の「ボタンを離すまで」）はスキップ。
-    //   （内側のインデントは そろえていない）
+    // ふつうの入力処理。作品展示の①②中（と③に入った直後の「ボタンを離すまで」）・おわるの画面を出しているあいだはスキップ
     if(!exhibitBlocksInput){
-    // 固定化の発動/解除ジェスチャ判定は固定化中も毎フレーム走らせる（解除を受け付けるため）
-    checkLockGesture();
+        // 固定化の発動/解除ジェスチャ判定は固定化中も毎フレーム走らせる（解除を受け付けるため）
+        checkLockGesture();
 
-    if(operationLocked){
-        // 固定化中：新しく書く・消す・動かす等すべての操作をブロックし、
-        // 操作しようとした瞬間だけバイブで知らせる（何もしなければ鳴らない）。
-        drawing = false;
-        hasLast = false;
-        releaseActive = false;
-        handleLockedFeedback();
-    } else {
-        // 右グリップ＋右トリガーの姿勢は、固定化（＋A10連打）・完全リセット（＋B長押し）の始まりでもある。
-        // グリップをにぎっていても書けるが、書いている途中で A・B が押されたら、その1画を取り消して
-        // トリガーを離すまで書かない（固定化・完全リセットの操作で線が残らないように）
-        const lockGesturePosture = (getTriggerValue(1) >= GRIP_PAN_THRESHOLD)
-                                && (trigger >= LOCK_TRIGGER_THRESHOLD);
-        const aNow = !!gamepad?.buttons[BTN_A]?.pressed;
-        const bNow = !!gamepad?.buttons[BTN_B]?.pressed;
-        const aAbort = aNow && !prevAForAbort, bAbort = bNow && !prevBForAbort;
-        if(lockGesturePosture && drawing && (aAbort || bAbort)){
-            abortStrokeForGesture();
-            // 取り消しに使った A・B は、離すまで通常の機能（色の切り替え・取り消し）に使わない
-            //（B を離した瞬間に、さらに前の1画まで取り消されないように）
-            if(aAbort) abGestureLatchA = true;
-            if(bAbort) abGestureLatchB = true;
-        }
-        prevAForAbort = aNow;
-        prevBForAbort = bNow;
-        if(gestureAbortLatch && trigger < 0.05) gestureAbortLatch = false;
-
-        if(trigger > 0.05 && !replayActive && !gestureAbortLatch){
-            releaseActive = false;
-            draw();
-        } else {
-            if(drawing){
-                // 払いフェーズ開始：離した瞬間の太さと時刻を記録
-                releaseActive = true;
-                releaseFade = 1.0;
-                releaseStartSize = lastSize;
-                releaseStartTime = performance.now();
-                releasePrevTime  = releaseStartTime;
-                releaseDist = 0;
-                fxReleaseStart();   // とめ・はね：止めて離した／ゆっくりにしてから離したとき
-            }
+        if(operationLocked){
+            // 固定化中：新しく書く・消す・動かす等すべての操作をブロックし、
+            // 操作しようとした瞬間だけバイブで知らせる（何もしなければ鳴らない）。
             drawing = false;
             hasLast = false;
-            if(releaseActive) releaseStroke();
-            // 払い中（最大0.35秒）はパン/回転ジェスチャと干渉しないよう抑制する。
-            // 固定化ジェスチャ姿勢（グリップ＋トリガー）中も、Aが移動ジェスチャと重なるため抑制。
-            if(!replayActive && !releaseActive && !lockGesturePosture) handleRotationAndPan();
-            // 描いていない間に次のチャンクを先回りで確保（書き出しのカクつき防止）
-            if(!releaseActive) preallocateChunkIfNeeded();
+            releaseActive = false;
+            handleLockedFeedback();
+        } else {
+            // 右グリップ＋右トリガーの姿勢は、固定化（＋A10連打）・完全リセット（＋B長押し）の始まりでもある。
+            // グリップをにぎっていても書けるが、書いている途中で A・B が押されたら、その1画を取り消して
+            // トリガーを離すまで書かない（固定化・完全リセットの操作で線が残らないように）
+            const lockGesturePosture = (getTriggerValue(1) >= GRIP_PAN_THRESHOLD)
+                                    && (trigger >= LOCK_TRIGGER_THRESHOLD);
+            const aNow = !!gamepad?.buttons[BTN_A]?.pressed;
+            const bNow = !!gamepad?.buttons[BTN_B]?.pressed;
+            const aAbort = aNow && !prevAForAbort, bAbort = bNow && !prevBForAbort;
+            if(lockGesturePosture && drawing && (aAbort || bAbort)){
+                abortStrokeForGesture();
+                // 取り消しに使った A・B は、離すまで通常の機能（色の切り替え・取り消し）に使わない
+                //（B を離した瞬間に、さらに前の1画まで取り消されないように）
+                if(aAbort) abGestureLatchA = true;
+                if(bAbort) abGestureLatchB = true;
+            }
+            prevAForAbort = aNow;
+            prevBForAbort = bNow;
+            if(gestureAbortLatch && trigger < 0.05) gestureAbortLatch = false;
+
+            if(trigger > 0.05 && !replayActive && !gestureAbortLatch){
+                releaseActive = false;
+                draw();
+            } else {
+                if(drawing){
+                    // 払いフェーズ開始：離した瞬間の太さと時刻を記録
+                    releaseActive = true;
+                    releaseFade = 1.0;
+                    releaseStartSize = lastSize;
+                    releaseStartTime = performance.now();
+                    releasePrevTime  = releaseStartTime;
+                    releaseDist = 0;
+                    fxReleaseStart();   // とめ・はね：止めて離した／ゆっくりにしてから離したとき
+                }
+                drawing = false;
+                hasLast = false;
+                if(releaseActive) releaseStroke();
+                // 払い中（最大0.35秒）はパン/回転ジェスチャと干渉しないよう抑制する。
+                // 固定化ジェスチャ姿勢（グリップ＋トリガー）中も、Aが移動ジェスチャと重なるため抑制。
+                if(!replayActive && !releaseActive && !lockGesturePosture) handleRotationAndPan();
+                // 描いていない間に次のチャンクを先回りで確保（書き出しのカクつき防止）
+                if(!releaseActive) preallocateChunkIfNeeded();
+            }
+            updateBrushSizeAdjust();
+            updateColor();
+            checkClear();
+            checkUndo();
+            tickReplay();
         }
-        updateBrushSizeAdjust();
-        updateColor();
-        checkClear();
-        checkUndo();
-        tickReplay();
     }
-    } // 作品展示：既存の入力処理ここまで
     tickGuideReplay(); // お手本アニメは独立レイヤー。固定化中でも進行させる（操作ではない）
     updateStickGauge();
 
@@ -4569,23 +4455,6 @@ setupInlineToggle("releaseTauToggle", "releaseTauRow",
     refresh();
 })();
 
-// ===== おてほんの文字 表示/非表示トグル =====
-// 「非表示」にすると次のARセッション開始時にお手本の自動リプレイをスキップして
-// 白紙から始まる。ギャラリーのサムネイルからはいつでも呼び出せる。
-(function(){
-    const btn = document.getElementById("defaultTextToggle");
-
-    function refresh(){
-        btn.textContent = showDefaultText ? "✒️ ひょうじする" : "⬜ ひょうじしない";
-        btn.style.opacity = showDefaultText ? "1.0" : "0.55";
-    }
-    btn.addEventListener("click", () => {
-        showDefaultText = !showDefaultText;
-        refresh();
-    });
-    refresh();
-})();
-
 // ===== リピート（Aながおし）する/しない トグル =====
 // 「する」のとき、右手Aボタンを長押しすると描いた絵を最初から再生（もういちど見る）。
 // 「しない」のとき、Aは墨色の切り替え（くろ↔しろ）だけになり、長押ししても再生しない。
@@ -4711,21 +4580,21 @@ function shujiShowNotice(now, which){
 // 各プリセットは「完全な設定一式」を表す（下位プリセットからの積み上げを解決済みの値で保持）。
 // ここで管理する項目：すみの多さ／とりけしできる筆数／ふでの太さ調整／はらいの長さ調整／
 // 　　　　　　　　　　絵をうごかす・まわす／リピート。
-// これら以外（おてほんの文字・すみがきれたら・かきはじめの反応・太さ/はらいの数値・しゅうじモード）は
+// これら以外（すみがきれたら・かきはじめの反応・太さ/はらいの数値・しゅうじモード）は
 // プリセットでは変更せず、利用者の個別設定を残す。押した後の個別変更も自由。
 (function(){
     const PRESETS = {
-        // ビギナー＝初期値ベース＋おてほんの文字ひょうじする
-        beginner: { limit: 12000, keep: 10, brushSizeAdjust: false, releaseTauAdjust: false, moveRotate: false, repeat: false, defaultText: true  },
-        // スタンダード＝ビギナー＋（すみ18000／リピートする）。おてほんの文字ひょうじする
-        standard: { limit: 18000, keep: 10, brushSizeAdjust: false, releaseTauAdjust: false, moveRotate: false, repeat: true,  defaultText: true  },
-        // クリエイター＝スタンダード＋（すみ25000／筆数15／太さちょうせい／はらいちょうせい）。おてほんの文字ひょうじしない
-        creator:  { limit: 25000, keep: 15, brushSizeAdjust: true,  releaseTauAdjust: true,  moveRotate: false, repeat: true,  defaultText: false },
-        // スーパークリエイター＝クリエイター＋（すみ35000／筆数20／うごかす・まわすする）。おてほんの文字ひょうじしない
-        super:    { limit: 35000, keep: 20, brushSizeAdjust: true,  releaseTauAdjust: true,  moveRotate: true,  repeat: true,  defaultText: false }
+        // ビギナー＝初期値
+        beginner: { limit: 12000, keep: 10, brushSizeAdjust: false, releaseTauAdjust: false, moveRotate: false, repeat: false },
+        // スタンダード＝ビギナー＋（すみ18000／リピートする）
+        standard: { limit: 18000, keep: 10, brushSizeAdjust: false, releaseTauAdjust: false, moveRotate: false, repeat: true  },
+        // クリエイター＝スタンダード＋（すみ25000／筆数15／太さちょうせい／はらいちょうせい）
+        creator:  { limit: 25000, keep: 15, brushSizeAdjust: true,  releaseTauAdjust: true,  moveRotate: false, repeat: true  },
+        // スーパークリエイター＝クリエイター＋（すみ35000／筆数20／うごかす・まわすする）
+        super:    { limit: 35000, keep: 20, brushSizeAdjust: true,  releaseTauAdjust: true,  moveRotate: true,  repeat: true  }
     };
 
-    // スライダーは値を入れて input/change を発火し、既存の表示更新・状態反映をそのまま使う
+    // スライダーは値を入れて input/change を発火し、スライダー側の表示更新・状態反映をそのまま使う
     function setSlider(id, value){
         const el = document.getElementById(id);
         if(!el) return;
@@ -4747,7 +4616,6 @@ function shujiShowNotice(now, which){
         setToggle("releaseTauToggle", releaseTauAdjustEnabled, p.releaseTauAdjust);
         setToggle("moveRotateToggle", moveRotateEnabled,       p.moveRotate);
         setToggle("repeatToggle",     repeatEnabled,           p.repeat);
-        setToggle("defaultTextToggle", showDefaultText,        p.defaultText);
     }
 
     document.querySelectorAll(".ssl-preset-btn").forEach(btn => {
@@ -4843,7 +4711,7 @@ function loadDrawingFromJSON(file) {
 // ===== 作品展示 =====
 // works フォルダの書道作品（image001〜image036）を、入室した位置を中心とする
 // 半径2.5mの円周上に360°展示する（番号が抜けていれば、その枠だけ空けて残りを表示）。右コントローラーで作品を選び（①）、
-// 目の前に置いて位置・角度・大きさを調整し（②）、それをお手本にして既存の書道描画を行う（③）。
+// 目の前に置いて位置・角度・大きさを調整し（②）、それをお手本にして ふつうの書道描画を行う（③）。
 // ②では選んだ作品をそのままの見た目で置き、③では「半紙は透明・墨は灰色」にして、なぞって書いた自分の線（黒）が見えるようにする。
 // 右トリガー＋右グリップ＋B長押しで完全リセット（描画とお手本を消し、いまの立ち位置で展示を並べ直して①へ）。
 // ③でB長押しの「おわる」を選ぶと、目の前の作品の面を真正面から写した「自分の作品」（白い紙＋自分の線）を作って
@@ -4856,16 +4724,15 @@ function loadDrawingFromJSON(file) {
 //   EX_SELECT … ① 作品選択   ─A／レイ＋トリガー→ EX_ADJUST
 //   EX_ADJUST … ② 配置・調整 ─A または「けってい」→ EX_DRAW ／ ─B または「もどる」→ EX_SELECT
 //   EX_DRAW   … ③ 書道描画   ─B長押しで「かきおわった？」：「おわる」→ EX_FINISH（線がなければ EX_SELECT）／「えらびなおす」→ EX_ADJUST
-//   EX_FINISH … ④ 終了       ─「ダウンロード」で JPEG 保存 ／ ─「おわる」→ EX_SELECT
+//   EX_FINISH … ④ 終了       ─「おわる」→ EX_SELECT ／ ─「けす」（2回押し）で作品を消して EX_SELECT
 // ②のボタンは、指して A（すぐ決定）か、約0.2秒指してからトリガー（レイがかすめただけの
 // トリガーは移動として扱う）で決定する。③の「かきおわった？」と④は レイを使わず、スティックで えらんで A で決定する（exTickPick）。
 // 状態を切り替えるたびに exGate を立て、トリガー・A・B・スティックをすべて離すまで
 // 新しい状態の入力を受け付けない（押しっぱなしが次の状態に持ち越されないように）。
 //
-// 既存コードとの接点：
-//   render()           … exhibitUpdate() を呼び、true のフレームは既存の入力処理をスキップ
+// ほかの処理との接点：
+//   render()           … exhibitUpdate() を呼び、true のフレームは ふつうの入力処理をスキップ
 //   checkUndo()        … ③の B長押しで exOpenDrawAsk()（「かきおわった？」）
-//   onARSessionStart() … 作品展示ONのときは お手本の自動再生をしない
 // =====================================================================
 
 // ----- 画像ファイル -----
@@ -4952,11 +4819,6 @@ const EXHIBIT_FIN_DIST = 0.8;            // できあがった作品を目の前
 const EXHIBIT_FIN_DROP = 0.1;            // 目の高さからこれだけ下
 const EXHIBIT_FIN_SIZE = 0.42;           // 長辺（m）
 const EXHIBIT_FIN_BORDER = 0.012;        // 目の前に出す作品の朱色のふち（m）
-// ----- ダウンロード -----
-// トリガーで押したときは、トリガーを離したときに届く WebXR の select イベントの中で保存する
-// （ブラウザに「利用者の操作」として扱われ、保存が止められにくくなる）。届かなければこの時間後に保存する。
-const EXHIBIT_DL_SELECT_WAIT_MS = 1500;
-const EXHIBIT_BTN_FLASH_MS = 2500;       // 「ダウンロードしました」をボタンに出しておく時間
 // 「けす」は2回押しで消す（1回目で「ほんとうに？」に変わり、この時間内にもう一度押すと消える）
 const EXHIBIT_DEL_CONFIRM_MS = 3000;
 
@@ -4994,10 +4856,6 @@ const EXHIBIT_QR_TIMEOUT_MS = 30000;
 const EXHIBIT_QR_SIZE = 0.24;    // QR コードの大きさ（m）
 const EXHIBIT_QR_GAP = 0.12;     // 作品の右端と QR コードのすき間（m）
 const EXHIBIT_QR_TRADEMARK = "QRコードは株式会社デンソーウェーブの登録商標です。";
-// ----- ダウンロードボタン -----
-// ②④の「ダウンロード」と、スタート画面の「まとめてダウンロード」を出すか
-const EXHIBIT_SHOW_DOWNLOAD = false;
-
 const EXHIBIT_FONT = "'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif";
 
 const EX_OFF = 0, EX_WAIT = 1, EX_SELECT = 2, EX_ADJUST = 3, EX_DRAW = 4, EX_FINISH = 5;
@@ -5046,10 +4904,9 @@ let exBtnAdjReset = null;                                             // ②「�
 let exAdjSwapIdx = -1;       // ② トリガーを押したときにレイが当たっていた展示作品（離したときに入れ替える）
 let exAdjHoverWork = -1;     // ② いまレイが当たっている展示作品
 let exAdjRayOnWork = false;  // ② いまレイが選んだ作品（目の前の作品）に当たっているか
-let exBtnAdjDl = null;                                                // ②「ダウンロード」（自分の作品を選んでいるときだけ）
 let exBtnAdjDel = null;                                               // ②「けす」（自分の作品を選んでいるときだけ）
 let exBtnMeshesAdj = [];       // ②のボタン全部（作るときの並び）
-let exBtnMeshesAdjActive = []; // ②でいま使えるボタン（ダウンロードは自分の作品のときだけ）
+let exBtnMeshesAdjActive = []; // ②でいま使えるボタン（「QRコード」「けす」は自分の作品のときだけ）
 let exAllBtnMeshes = [];
 let exMsgUntil = 0;
 // ----- 自分の作品・④ -----
@@ -5058,7 +4915,7 @@ let exCaptureMat = null;     // 自分の作品を写すときの上書きマテ
 let exFinRoot = null;        // ④の表示物（作品・案内パネル・ボタン）をまとめるグループ
 let exFinPreview = null, exFinPreviewImg = null, exFinPreviewBorder = null;
 let exFinPanel = null;
-let exBtnGroupFin = null, exBtnFinDl = null, exBtnFinEnd = null;   // ④「ダウンロード」「おわる」
+let exBtnGroupFin = null, exBtnFinEnd = null;   // ④「おわる」
 let exBtnFinDel = null;                                             // ④「けす」
 let exDelArmedBtn = null, exDelArmedUntil = 0;   // 「けす」を1回押して、確認待ちのボタン
 // ----- QR コード -----
@@ -5075,8 +4932,6 @@ let exBtnMeshesFin = [];
 let exFinIdx = -1;           // ④でできあがった作品（exWorks のインデックス）
 let exFinReplaced = false;   // ④ いっぱいだったので最古の作品と入れ替えたか
 const exFinCenter = new THREE.Vector3();
-let exDlPending = null;      // トリガーで押したダウンロード（select イベント待ち）{ work, btn, t }
-const exFlashingBtns = new Set();
 
 // ----- 入室時の基準（展示の中心と向き）-----
 const exCenter = new THREE.Vector3();
@@ -5117,7 +4972,6 @@ let exHoverBtn = null;       // いま指しているボタン
 let exHoverSince = 0;        // 指し始めた時刻（トリガー決定までの待ち時間用）
 let exBtnCapture = null;     // トリガーを押し始めたボタン（離すまで描画・移動を始めない）
 let exBtnFired = null;       // このフレームで決定されたボタン
-let exBtnFiredByA = false;   // そのボタンが A で決定されたか（false＝トリガー）
 let exBtnNeedFresh = false;  // 状態が変わった直後の最初のフレームで、レイが当たっているボタンを調べる
 let exBtnStale = null;       // 状態が変わった時点ですでにレイが当たっていたボタン（一度外れるまで使わない）
 
@@ -5158,7 +5012,7 @@ function exUpdateStartStatus(){
 }
 
 // 「作品展示：する」で読み込み中の間は START AR・START VR を押せなくする（読み込みが終われば元に戻す）。
-// ARButton は disabled 属性を使っていないので、ここで付け外ししても既存の動きと競合しない。
+// ARButton は disabled 属性を使っていないので、ここで付け外ししても ARButton の動きと競合しない。
 const EX_AR_LOADING_TEXT = "さくひんを よみこみ中";
 function exUpdateARButtonLock(){
     const lock = exhibitEnabled && exLoadStatus === "loading" && !renderer.xr.isPresenting;
@@ -5542,7 +5396,6 @@ function exRemoveAllUserWorks(){
 function exDeleteUserWork(w){
     const k = exUserWorks.indexOf(w);
     if(k < 0) return;
-    if(exDlPending && exDlPending.work === w) exDlPending = null;
     const selW = exWorks[exSelIdx];
     const removedAt = exWorks.indexOf(w);
     exClearSelectionHighlight();
@@ -5566,13 +5419,13 @@ function exDeleteUserWork(w){
 
 // =====================================================================
 // ===== 自分の作品をブラウザに保存する =====
-// ③「てんじに かざる」で作った作品（JPEG）を、ダウンロードとは別にブラウザの中に保存し、
+// ③「てんじに かざる」で作った作品（JPEG）をブラウザの中に保存し、
 // ページを開き直したときに展示へもどす。保存先は IndexedDB（ブラウザのローカル保存領域）。
 // localStorage は1サイトあたり約5MBしか入らず、JPEG（1枚数百KB）では十数枚であふれるため使わない。
 //   ・新しい作品に押し出された古い作品は、保存に残す（exhibited: false の印を付け、展示にはもどさない）
 //   ・②④の「けす」で1枚ずつ、スタート画面の「ぜんぶ けす」でまとめて消せる
 //   ・QR コード用の番号（qrToken）と受け取り期限（qrUntil）もいっしょに保存する
-// 保存に失敗しても（プライベートモード・容量不足など）、展示とダウンロードはそのまま使える。
+// 保存に失敗しても（プライベートモード・容量不足など）、展示と QR コードはそのまま使える。
 // =====================================================================
 const EX_DB_NAME = "echizen-kuusho";
 const EX_DB_STORE = "userWorks";
@@ -6288,18 +6141,16 @@ function exEnsureScene(){
     exRoot.add(exDrawAskGroup);
 
     // --- ② のボタン（上から「けってい」＝③へ・Aと同じ／「もどる」＝作品選択へ・Bと同じ／「リセット」＝置き直し
-    //     ／「ダウンロード」「QRコード」「けす」＝自分の作品を選んでいるときだけ）---
+    //     ／「QRコード」「けす」＝自分の作品を選んでいるときだけ）---
     exBtnGroupAdj = new THREE.Group();
     exBtnAdjOk    = exMakeButton("けってい", "かきはじめる");
     exBtnAdjBack  = exMakeButton("もどる", "さくひんを えらびなおす");
     exBtnAdjReset = exMakeButton("リセット", "かくど・おおきさを もどす");
-    exBtnAdjDl    = exMakeButton("ダウンロード", "JPEGで ほぞん");
     exBtnAdjQr    = exMakeButton("QRコード", "QRを だす");
     exBtnAdjDel   = exMakeButton("けす", "てんじと ほぞんから けす");
-    exBtnMeshesAdj = [exBtnAdjOk, exBtnAdjBack, exBtnAdjReset, exBtnAdjDl, exBtnAdjQr, exBtnAdjDel];
+    exBtnMeshesAdj = [exBtnAdjOk, exBtnAdjBack, exBtnAdjReset, exBtnAdjQr, exBtnAdjDel];
     exStackButtons(exBtnGroupAdj, exBtnMeshesAdj);
     exBtnMeshesAdjActive = exBtnMeshesAdj.slice(0, 3);
-    exBtnAdjDl.visible = false;
     exBtnAdjQr.visible = false;
     exBtnAdjDel.visible = false;
     exBtnGroupAdj.visible = false;
@@ -6309,7 +6160,7 @@ function exEnsureScene(){
     exUserBorderMat = new THREE.MeshBasicMaterial({ color: EXHIBIT_USER_BORDER_COLOR, toneMapped: false });
     exCaptureMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
 
-    // --- ④ 終了フェーズ：できあがった作品・案内パネル・「ダウンロード」「おわる」---
+    // --- ④ 終了フェーズ：できあがった作品・案内パネル・「おわる」「けす」---
     exFinRoot = new THREE.Group();
     exFinRoot.visible = false;
     exRoot.add(exFinRoot);
@@ -6328,14 +6179,10 @@ function exEnsureScene(){
     exFinPanel.visible = true;   // 表示・非表示は exFinRoot でまとめて行う
     exFinRoot.add(exFinPanel);
     exBtnGroupFin = new THREE.Group();
-    exBtnFinDl  = exMakeButton("ダウンロード", "JPEGで ほぞん");
     exBtnFinEnd = exMakeButton("おわる", "さくひんを えらぶ");
     exBtnFinDel = exMakeButton("けす", "てんじと ほぞんから けす");
-    // 「ダウンロード」は EXHIBIT_SHOW_DOWNLOAD が true のときだけ並べる
-    exBtnMeshesFin = EXHIBIT_SHOW_DOWNLOAD ? [exBtnFinDl, exBtnFinEnd, exBtnFinDel] : [exBtnFinEnd, exBtnFinDel];
-    exBtnFinDl.visible = EXHIBIT_SHOW_DOWNLOAD;
+    exBtnMeshesFin = [exBtnFinEnd, exBtnFinDel];
     exStackButtons(exBtnGroupFin, exBtnMeshesFin);
-    if(!EXHIBIT_SHOW_DOWNLOAD) exBtnGroupFin.add(exBtnFinDl);   // 使わないときも グループには入れておく
     exFinRoot.add(exBtnGroupFin);
 
     // --- QR コード（②④で作品の右どなりに出す）：QR の画像・案内（期限・商標）・「さいはっこう」---
@@ -6362,7 +6209,7 @@ function exEnsureScene(){
     exBtnQrRe.visible = false;
     exQrRoot.add(exBtnQrRe);
 
-    exAllBtnMeshes = [...exBtnMeshes, ...exBtnMeshesAdj, exBtnFinDl, exBtnFinEnd, exBtnFinDel, exBtnQrRe];
+    exAllBtnMeshes = [...exBtnMeshes, ...exBtnMeshesAdj, exBtnFinEnd, exBtnFinDel, exBtnQrRe];
 }
 
 // ボタンを上から順に、すき間 EXHIBIT_BTN_VGAP で縦に並べる（グループの中心＝並び全体の中心）
@@ -6445,21 +6292,6 @@ function exDrawButtonFace(btn, label, sub){
     ctx.font = `40px ${EXHIBIT_FONT}`;
     ctx.fillText(sub, 384, 270, 700);
     btn.material.map.needsUpdate = true;
-}
-
-// しばらくのあいだボタンの説明文を差し替える（「ダウンロードしました」など）。時間がたつと元に戻る
-function exFlashButton(btn, sub){
-    exDrawButtonFace(btn, btn.userData.label, sub);
-    btn.userData.flashUntil = performance.now() + EXHIBIT_BTN_FLASH_MS;
-    exFlashingBtns.add(btn);
-}
-function exTickButtonFlash(now){
-    for(const b of exFlashingBtns){
-        if(now >= b.userData.flashUntil){
-            exDrawButtonFace(b, b.userData.label, b.userData.sub);
-            exFlashingBtns.delete(b);
-        }
-    }
 }
 
 // 「けす」の2回押し：1回目で確認待ちにする／もう一度押されたら true（消してよい）
@@ -6686,7 +6518,7 @@ function exUpdatePoses(){
     exHeadPos.copy(renderer.xr.getCamera().position);
     exCtrlValid = !!rightController && rightController.visible !== false;
     if(exCtrlValid){
-        // WebXR がこのフレームに書き込んだ姿勢から組み立てる（既存の matrixWorld には触れない）
+        // WebXR がこのフレームに書き込んだ姿勢から組み立てる（コントローラーの matrixWorld には触れない）
         exCtrlMat.compose(rightController.position, rightController.quaternion, rightController.scale);
         exRayOrigin.setFromMatrixPosition(exCtrlMat);
         exRayDir.set(0, 0, -1).transformDirection(exCtrlMat);
@@ -6694,8 +6526,8 @@ function exUpdatePoses(){
     }
 }
 
-// 既存の入力処理が持っている「前フレームの押下状態」を今の状態に合わせる。
-// 押したまま③に入ってきたボタンは、既存の「ジェスチャ後のラッチ」と同じ仕組みで離すまで無効にする。
+// ふつうの入力処理が持っている「前フレームの押下状態」を今の状態に合わせる。
+// 押したまま③に入ってきたボタンは、ふつうの入力処理の「ジェスチャ後のラッチ」と同じ仕組みで離すまで無効にする。
 function exSyncExistingInputState(){
     const gp = gamepad;
     const aHeld = !!gp?.buttons[BTN_A]?.pressed;
@@ -6829,7 +6661,6 @@ function exHideAll(){
     exDrawAskGroup.visible = false;
     exBtnGroupAdj.visible = false;
     exFinRoot.visible = false;
-    exDlPending = null;
     exHideQr();
     exRoot.visible = false;
 }
@@ -6950,7 +6781,6 @@ function exResetButtonPointing(){
 // 決定されたボタンは exBtnFired に入る。
 function exTickButtons(meshes, now, trigDown, aEdge, allowPoint){
     exBtnFired = null;
-    exBtnFiredByA = false;
     // 前のフレームでトリガーを離していたとき（またはキャプチャ中）だけ指せる。
     // 一気に押し込まれた最初のフレームでも、指していたボタンを取りこぼさない。
     const canPoint = allowPoint && exCtrlValid && (exBtnCapture !== null || exPrevTrigVal < 0.1);
@@ -6982,7 +6812,6 @@ function exTickButtons(meshes, now, trigDown, aEdge, allowPoint){
     if(hover && aEdge){
         exBtnCapture = null;
         exBtnFired = hover;
-        exBtnFiredByA = true;
         return true;
     }
     if(!exBtnCapture && armed && exIn.trig > 0.05) exBtnCapture = hover;
@@ -7015,7 +6844,6 @@ const EXHIBIT_PICK_HINT = "スティックで えらんで Aで けってい";
 // 決定されたボタンは exBtnFired に入る（exTickButtons と同じ）。
 function exTickPick(id, meshes, defBtn, now, aEdge, trigEdge, locked, cols = 0){
     exBtnFired = null;
-    exBtnFiredByA = false;
     exHideRay();
     const list = meshes.filter(m => m.visible);
     if(exPickId !== id){
@@ -7028,7 +6856,7 @@ function exTickPick(id, meshes, defBtn, now, aEdge, trigEdge, locked, cols = 0){
         exPickStick(list, now, cols);
         // トリガーでは決めない（右グリップも握っているときは完全リセットの姿勢なので知らせない）
         if(trigEdge && exIn.grip < GRIP_PAN_THRESHOLD){ exPickHintUntil = now + EXHIBIT_PICK_HINT_MS; exBuzzLimit(); }
-        if(aEdge && exPickBtn){ exBtnFired = exPickBtn; exBtnFiredByA = true; }
+        if(aEdge && exPickBtn) exBtnFired = exPickBtn;
     }
     exHoverBtn = exPickBtn;
     exUpdateButtonVisuals(true);
@@ -7090,7 +6918,6 @@ function exEnterSelect(){
     exDrawAskGroup.visible = false;
     exBtnGroupAdj.visible = false;
     exFinRoot.visible = false;
-    exDlPending = null;
     exHideQr();
     exResetButtonPointing();
     exCircleGroup.visible = true;
@@ -7122,12 +6949,11 @@ function exSetAdjustWork(index){
     exUpdateAdjButtons();
 }
 
-// ②のボタン：自分の作品を選んでいるときだけ「ダウンロード」「QRコード」「けす」を出し、並びを上下中央にそろえ直す
-//   「ダウンロード」は EXHIBIT_SHOW_DOWNLOAD が true のとき、「QRコード」は開始画面の QR トグルが「する」のときだけ
+// ②のボタン：自分の作品を選んでいるときだけ「QRコード」「けす」を出し、並びを上下中央にそろえ直す
+//   「QRコード」は開始画面の QR トグルが「する」のときだけ
 function exUpdateAdjButtons(){
     const w = exWorks[exAdjIdx];
     const isUser = !!(w && w.user);
-    exBtnAdjDl.visible  = isUser && EXHIBIT_SHOW_DOWNLOAD;
     exBtnAdjQr.visible  = isUser && exQrEnabled;
     exBtnAdjDel.visible = isUser && (w.col !== "shared" || !!w.own);   // 「けす」は作った端末でだけ
     exBtnMeshesAdjActive = exBtnMeshesAdj.filter((b, i) => i < 3 || b.visible);
@@ -7285,7 +7111,7 @@ function exDrawAskSetCap(cap){
     exDrawAskImg.material.needsUpdate = true;
 }
 
-// 「かきおわった？」を閉じて③にもどる（押したボタンを離すまで既存の描画などを止める）
+// 「かきおわった？」を閉じて③にもどる（押したボタンを離すまで ふつうの描画などを止める）
 function exBackToDraw(){
     exDrawAskSetCap(null);
     exDrawAskGroup.visible = false;
@@ -7330,11 +7156,6 @@ function exFallbackToNormal(isError){
     ], 6000);
     if(brushGroup) brushGroup.visible = !operationLocked;
     exSyncExistingInputState();
-    // 作品展示OFFのときと同じく、設定に応じてお手本を再生する
-    if(showDefaultText && defaultGalleryData){
-        startGuideReplay();
-        currentGalleryIndex = -1;   // お手本は ギャラリーの枠では ない
-    }
 }
 
 // =====================================================================
@@ -7498,7 +7319,7 @@ function exAddUserWork(cap){
         qrToken: exMakeQrToken(), qrUntil: 0, qrState: null,  // QR コード用の番号（送るのは QR を出したとき）
         col: "local", own: true, device: exDeviceId, sseq: null, synced: false   // 共有のときは下で "shared" にする
     };
-    // ダウンロード用の JPEG（できあがったら blob と url を入れ、ブラウザにも保存する）。
+    // 作品の JPEG（できあがったら blob と url を入れ、ブラウザにも保存する）。
     // 枠がまだ決まっていなければ、決まったところで保存する（下）
     cap.canvas.toBlob(b => {
         if(work.disposed || !b) return;
@@ -7621,7 +7442,6 @@ function exEnterFinish(index, replaced){
     exFinRoot.visible = true;
     exRoot.visible = true;
     exBtnNeedFresh = true;
-    exDlPending = null;
     if(brushGroup) brushGroup.visible = false;
     vibrate("right", 120, 0.8);
 }
@@ -7639,7 +7459,7 @@ function exDrawFinishPanel(w, now = 0){
     ], EXHIBIT_HINT_W, EXHIBIT_HINT_PAD_X, EXHIBIT_HINT_PAD_Y);
 }
 
-// できあがった作品を目の前（垂直）に出し、その下に案内パネル、左に「ダウンロード」「おわる」を置く。
+// できあがった作品を目の前（垂直）に出し、その下に案内パネル、左に「おわる」「けす」を置く。
 // 位置は④に入ったときのプレイヤーの位置・向きで決め、そのあとは動かさない。
 function exPlaceFinish(){
     const w = exWorks[exFinIdx];
@@ -7686,8 +7506,6 @@ function exTickFinish(now, trigDown, aEdge){
     if(exWorks[exFinIdx]) exDrawFinishPanel(exWorks[exFinIdx], now);   // トリガーを引いたら案内を光らせる
     if(exBtnFired === exBtnQrRe){
         exQrReissue();
-    } else if(exBtnFired === exBtnFinDl){
-        exRequestDownload(exWorks[exFinIdx], exBtnFinDl, exBtnFiredByA);
     } else if(exBtnFired === exBtnFinEnd){
         exBuzzDecide();
         exEnterSelect();   // ①へ（選択は、さっきお手本にした作品のまま）
@@ -7890,7 +7708,7 @@ function exQrPlace(center, yaw, halfW){
 }
 
 // 毎フレーム：②④で QR を出しているとき、状態に合わせて表示を更新する
-function exQrTick(now){
+function exQrTick(){
     if(!exQrRoot) return;
     const w = exQrWork;
     const active = exQrVisible && w && !w.disposed && exQrEnabled
@@ -7954,50 +7772,6 @@ function exHideQr(){
     exQrVisible = false;
     exQrWork = null;
     if(exQrRoot){ exQrRoot.visible = false; exBtnQrRe.visible = false; }
-}
-
-// ===== ダウンロード =====
-function exDownloadBlob(work){
-    if(!work || !work.url) return false;
-    const a = document.createElement("a");
-    a.href = work.url;
-    a.download = work.fileName;
-    a.style.display = "none";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    return true;
-}
-
-function exDoDownload(work, btn){
-    if(!exDownloadBlob(work)){ exBuzzLimit(); return; }
-    exBuzzDecide();
-    if(btn) exFlashButton(btn, "ダウンロードしました");
-}
-
-// A で押したときはすぐ保存。トリガーで押したときは、トリガーを離したときに届く select イベントの中で保存する
-// （届かなければ EXHIBIT_DL_SELECT_WAIT_MS 後に保存）
-function exRequestDownload(work, btn, viaA){
-    if(!work || !work.user) return;
-    if(!work.blob){ exBuzzLimit(); return; }   // JPEG をまだ作っている途中（ふつうは一瞬）
-    if(viaA){ exDoDownload(work, btn); return; }
-    exDlPending = { work, btn, t: performance.now() };
-}
-
-function exOnXRSelect(e){
-    if(!exDlPending) return;
-    if(e && e.inputSource && e.inputSource.handedness && e.inputSource.handedness !== "right") return;
-    const p = exDlPending;
-    exDlPending = null;
-    exDoDownload(p.work, p.btn);
-}
-
-function exTickDownloadPending(now){
-    if(exDlPending && now - exDlPending.t > EXHIBIT_DL_SELECT_WAIT_MS){
-        const p = exDlPending;
-        exDlPending = null;
-        exDoDownload(p.work, p.btn);
-    }
 }
 
 // ===== 状態ごとの毎フレーム処理 =====
@@ -8119,7 +7893,7 @@ function exTickAdjust(now, dt, trigDown, trigEdge, aEdge, bEdge){
     if(exGate){
         exResetButtonPointing();
     } else {
-        // ボタン（つかんで動かしている間は指せない）。「ダウンロード」は自分の作品のときだけ並ぶ
+        // ボタン（つかんで動かしている間は指せない）。「QRコード」「けす」は自分の作品のときだけ並ぶ
         const btnBusy = exTickButtons(exWithQrButton(exBtnMeshesAdjActive), now, trigDown, aEdge, !exGrabbing && exAdjSwapIdx < 0);
         if(exBtnFired === exBtnAdjBack){ exCancelToSelect(); return; }   // ②「もどる」→ ①作品選択（Bと同じ）
         if(exBtnFired === exBtnAdjOk){ vibrate("right", 80, 0.7); exEnterDraw(); return; }   // ②「けってい」→ ③（Aと同じ）
@@ -8145,14 +7919,6 @@ function exTickAdjust(now, dt, trigDown, trigEdge, aEdge, bEdge){
         if(exBtnFired === exBtnAdjDel){
             // ②「けす」：2回押しで、いま選んでいる自分の作品を展示とブラウザの保存から消して①へ
             if(exConfirmDelete(exBtnAdjDel)){ exDeleteFromAdjust(); return; }
-            exApplyAdjustTransform();
-            exShowAdjustHint();
-            exPlaceButtonsLeftOfWork(exBtnGroupAdj);
-            return;
-        }
-        if(exBtnFired === exBtnAdjDl){
-            // ②「ダウンロード」：いま選んでいる自分の作品を JPEG で保存（②のまま）
-            exRequestDownload(exWorks[exAdjIdx], exBtnAdjDl, exBtnFiredByA);
             exApplyAdjustTransform();
             exShowAdjustHint();
             exPlaceButtonsLeftOfWork(exBtnGroupAdj);
@@ -8293,7 +8059,6 @@ function exFullReset(){
     exBtnGroupAdj.visible = false;
     exFinRoot.visible = false;
     exFinPreviewImg.material.map = null;
-    exDlPending = null;
     exHideQr();
     exResetButtonPointing();
     exClearAllLikeLongB();
@@ -8316,7 +8081,7 @@ function exTickReset(now, bEdge){
     if(exResetActive){
         if(!exIn.b){
             exResetActive = false;
-            if(exState === EX_DRAW && !exGate) exSyncExistingInputState();   // 既存の「前フレームの押下状態」を合わせ直す
+            if(exState === EX_DRAW && !exGate) exSyncExistingInputState();   // ふつうの入力処理の「前フレームの押下状態」を合わせ直す
             return true;
         }
         if(!exResetFired){
@@ -8341,7 +8106,7 @@ function exTickReset(now, bEdge){
 }
 
 // ③の「かきおわった？」：スティックで えらんで A（はじめは「おわる」）、B（みじかく おす）で つづける。
-// 出ているあいだは既存の入力処理を止める。
+// 出ているあいだは ふつうの入力処理を止める。
 function exTickDrawAsk(now, trigEdge, aEdge, bEdge){
     exTickPick("ex-draw-ask", exBtnMeshes, exBtnEnd, now, aEdge, trigEdge, exGate);   // B を離すまでは光らせるだけ
     let fired = exBtnFired;
@@ -8388,7 +8153,7 @@ function exClearAllLikeLongB(){
 }
 
 // ===== 毎フレームの入口（render() から呼ばれる）=====
-// 戻り値 true のフレームは、既存の入力処理をスキップする。
+// 戻り値 true のフレームは、ふつうの入力処理をスキップする。
 function exhibitUpdate(){
     const now = performance.now();
     if(exState === EX_OFF){
@@ -8413,7 +8178,7 @@ function exhibitUpdate(){
     const aEdge = exIn.a && !exPrevA;
     let bEdge = exIn.b && !exPrevB;
 
-    // 完全リセット（長押しの途中は、各状態の処理と既存の入力処理を止める）
+    // 完全リセット（長押しの途中は、各状態の処理と ふつうの入力処理を止める）
     if(exTickReset(now, bEdge)){
         exPrevTrigDown = trigDown;
         exPrevTrigVal = exIn.trig;
@@ -8439,7 +8204,7 @@ function exhibitUpdate(){
             if(exDrawAskGroup.visible){
                 exTickDrawAsk(now, trigEdge, aEdge, bEdge);
             } else if(exGate){
-                exResetButtonPointing();   // ③に入った直後・「かきおわった？」を閉じた直後：ボタンを全部離すまで既存の描画も止めておく
+                exResetButtonPointing();   // ③に入った直後・「かきおわった？」を閉じた直後：ボタンを全部離すまで ふつうの描画も止めておく
             } else {
                 if(gateOpened) exSyncExistingInputState();
                 block = false;
@@ -8453,10 +8218,8 @@ function exhibitUpdate(){
     exPrevA = exIn.a;
     exPrevB = exIn.b;
 
-    exTickDownloadPending(now);
-    exTickButtonFlash(now);
     exTickDeleteConfirm(now);
-    exQrTick(now);
+    exQrTick();
 
     // ①②④（と入室直後）は筆を隠す
     if(exState === EX_WAIT || exState === EX_SELECT || exState === EX_ADJUST || exState === EX_FINISH){
@@ -8470,10 +8233,6 @@ function exhibitUpdate(){
 function exhibitOnSessionStart(){
     exMsgUntil = 0;
     exHideAll();
-    exDlPending = null;
-    // トリガーで押したダウンロードは、トリガーを離したときの select イベントの中で保存する（exOnXRSelect）
-    const session = renderer.xr.getSession();
-    if(session) session.addEventListener("select", exOnXRSelect);
     if(!exhibitEnabled){ exState = EX_OFF; return; }
     if(exQrEnabled) exQrLoadLib();
     if(exShareMode === "shared") exShareSync();
@@ -8504,7 +8263,6 @@ function exhibitOnSessionEnd(){
     exGrabbing = false;
     exMsgUntil = 0;
     exHideAll();
-    exDlPending = null;
     if(exAdjMesh){
         exAdjMesh.material.map = null;
         exAdjMesh.material.needsUpdate = true;
@@ -8577,7 +8335,7 @@ function mainStatusRefresh(){
     const share = exShareMode === "shared" ? "共有" : "独立";
     // 項目の とちゅうで 折り返さないように、1つずつ まとめる（スマホの はばでも 読みやすく）
     const items = ["いまの せってい", `作品展示：${exhibitEnabled ? "する" : "しない"}`, `共有：${share}`, qr];
-    document.getElementById("msLine").innerHTML = items.map((t, i) => `<span>${t}</span>`).join('<span class="ms-sep">／</span>')
+    document.getElementById("msLine").innerHTML = items.map(t => `<span>${t}</span>`).join('<span class="ms-sep">／</span>')
         .replace('<span class="ms-sep">／</span>', '<span class="ms-sep">　</span>');
 }
 (function(){
@@ -8709,17 +8467,22 @@ renderer.xr.addEventListener("sessionend", exhibitOnSessionEnd);
 // 座標は AR と同じ（入ったときの目の位置が原点の "local"）。床の高さは "local-floor" から求める。
 // 景色：上は藍色の空、目の高さと床は 和紙のような色（くろ・しろ どちらの墨も見える）。
 //       床に 作品展示の円と同じ大きさの 金の輪。金色の粒が ゆっくり舞う。
+//       「さくひんてんじを みる」・キービジュアルでは 色だけ かえる（VIEW_COL：夕暮れから夜）。
 // 作品を写すとき（作品展示の画像・もちかえる）は、ほかの物と同じく かくれる（写すのは 線だけ）
 // =====================================================================
 const VR_SKY_R = 16;                  // 空の球の半径（m）。カメラが描く範囲（20m）の内側
 const VR_FLOOR_R = 12;                // 床の半径（m）。ふちは 空に とけこむ
 const VR_FLOOR_Y_DEFAULT = -1.4;      // 床の高さが分からないときの床（入ったときの目の高さから m）
 const VR_RING_PLANE = 6.4;            // 金の輪を描く板の大きさ（m）
+const VR_FLOOR_UNDER_OPACITY = 0.3;   // 床を下から見たときの こさ
 const VR_DUST_COUNT = 220;            // 金色の粒の数
 const VR_DUST_H = 4.5;                // 粒が舞う高さ（床から m）
 const VR_COL = { top: 0x1b2140, mid: 0x3c4a7a, haze: 0xd2c6ac, low: 0xbcb096, floor: 0xc8bda3, gold: 0xe8c86a };
+// 「さくひんてんじを みる」・キービジュアルの景色：夕暮れから夜（上は 夜の藍、地平線は あたたかい光、床は暗い）。
+// 書かないので 墨の見やすさより、白い作品が 光って見えるようにする
+const VIEW_COL = { top: 0x080b1e, mid: 0x1d2550, haze: 0xd8b585, low: 0x2c2838, floor: 0x3e3746, gold: 0xf3d27a };
 
-let vrEnv = null;                     // { group, sky, dust, dustPos, dustV }
+let vrEnv = null;                     // { group, sky, dust, dustPos, dustV, pal }
 let vrFloorSpace = null, vrFloorY = null;
 let vrStarting = false;               // START VR で はじめようとしている（environmentBlendMode が分からない端末のため）
 let vrEnvPrevT = 0;
@@ -8769,7 +8532,7 @@ function vrOnSessionStart(){
         if(vrEnv) vrEnv.group.visible = false;
         return;
     }
-    vrEnvEnsure();
+    vrEnvEnsure(VR_COL);
     vrEnv.group.visible = true;
     vrEnvPrevT = 0;
     session.requestReferenceSpace("local-floor").then(sp => { vrFloorSpace = sp; }).catch(() => { });
@@ -8801,12 +8564,14 @@ function vrCanvasTex(size, draw){
     return tex;
 }
 
-function vrEnvEnsure(){
-    if(vrEnv) return;
+// pal：VR_COL（VR）／VIEW_COL（さくひんてんじを みる・キービジュアル）。ちがう景色なら 作りなおす
+function vrEnvEnsure(pal){
+    if(vrEnv && vrEnv.pal === pal) return;
+    if(vrEnv) vrEnvDispose();
     const group = new THREE.Group();
     group.visible = false;
     const c = {};
-    for(const k of Object.keys(VR_COL)) c[k] = new THREE.Color(VR_COL[k]);
+    for(const k of Object.keys(pal)) c[k] = new THREE.Color(pal[k]);
     const srgb = (hex) => new THREE.Color().setHex(hex, THREE.SRGBColorSpace).getStyle(THREE.SRGBColorSpace);
     const rgbaOf = (hex, a) => srgb(hex).replace("rgb(", "rgba(").replace(")", `,${a})`);
 
@@ -8828,8 +8593,8 @@ function vrEnvEnsure(){
     const edgeHex = vrSkyColor(VR_FLOOR_Y_DEFAULT / VR_FLOOR_R, new THREE.Color(), c).getHex();
     const floorTex = vrCanvasTex(512, (g, n) => {
         const gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-        gr.addColorStop(0, rgbaOf(VR_COL.floor, 1));
-        gr.addColorStop(0.45, rgbaOf(VR_COL.floor, 1));
+        gr.addColorStop(0, rgbaOf(pal.floor, 1));
+        gr.addColorStop(0.45, rgbaOf(pal.floor, 1));
         gr.addColorStop(0.8, rgbaOf(edgeHex, 0.85));
         gr.addColorStop(1, rgbaOf(edgeHex, 0));
         g.fillStyle = gr;
@@ -8839,24 +8604,29 @@ function vrEnvEnsure(){
         new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
     floor.renderOrder = -9;
     group.add(floor);
+    // 床の下から見上げたとき（さくひんてんじを みる）は、床が うすく すけて見える
+    const under = new THREE.Mesh(new THREE.CircleGeometry(VR_FLOOR_R, 96).rotateX(Math.PI / 2),
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: VR_FLOOR_UNDER_OPACITY, depthWrite: false, fog: false, toneMapped: false }));
+    under.renderOrder = -9;
+    group.add(under);
 
     // 金の輪（作品展示の円と同じ半径）
     const ringTex = vrCanvasTex(1024, (g, n) => {
         const r = EXHIBIT_RADIUS / VR_RING_PLANE * n;
         const gr = g.createRadialGradient(n / 2, n / 2, r - 46, n / 2, n / 2, r + 46);
-        gr.addColorStop(0, rgbaOf(VR_COL.gold, 0));
-        gr.addColorStop(0.5, rgbaOf(VR_COL.gold, 0.35));
-        gr.addColorStop(1, rgbaOf(VR_COL.gold, 0));
+        gr.addColorStop(0, rgbaOf(pal.gold, 0));
+        gr.addColorStop(0.5, rgbaOf(pal.gold, 0.35));
+        gr.addColorStop(1, rgbaOf(pal.gold, 0));
         g.fillStyle = gr;
         g.fillRect(0, 0, n, n);
-        g.strokeStyle = rgbaOf(VR_COL.gold, 0.9);
+        g.strokeStyle = rgbaOf(pal.gold, 0.9);
         g.lineWidth = 3;
         g.beginPath();
         g.arc(n / 2, n / 2, r, 0, Math.PI * 2);
         g.stroke();
     });
     const ring = new THREE.Mesh(new THREE.PlaneGeometry(VR_RING_PLANE, VR_RING_PLANE).rotateX(-Math.PI / 2),
-        new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+        new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, toneMapped: false }));
     ring.position.y = 0.003;
     ring.renderOrder = -8;
     group.add(ring);
@@ -8881,14 +8651,26 @@ function vrEnvEnsure(){
         g.fillRect(0, 0, n, n);
     });
     const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-        size: 0.06, map: dotTex, color: VR_COL.gold, transparent: true, opacity: 0.9,
+        size: 0.06, map: dotTex, color: pal.gold, transparent: true, opacity: 0.9,
         depthWrite: false, sizeAttenuation: true, fog: false, toneMapped: false
     }));
     dust.frustumCulled = false;
     group.add(dust);
 
     scene.add(group);
-    vrEnv = { group, sky, dust, dustPos, dustV };
+    vrEnv = { group, sky, dust, dustPos, dustV, pal };
+}
+
+function vrEnvDispose(){
+    vrEnv.group.traverse(o => {
+        if(o.geometry) o.geometry.dispose();
+        if(o.material){
+            if(o.material.map) o.material.map.dispose();
+            o.material.dispose();
+        }
+    });
+    scene.remove(vrEnv.group);
+    vrEnv = null;
 }
 
 // 毎フレーム：床の高さを決め（分かったら1回だけ）、作品展示の円に 金の輪を合わせ、空を目のまわりに置き、粒を動かす
@@ -8922,19 +8704,19 @@ function vrEnvTick(){
 // ===== 画面版（スマホ・タブレット・PC）=====
 // VR のコントローラーのかわりに、指・マウス・ペンで書けるようにする。
 // 画面の操作を「見えない右コントローラー」（scrCtrl）と「仮想のゲームパッド」（scrPad）に置きかえて、
-// 既存の書道の処理（筆圧・はらい・取り消し・ギャラリー・お手本など）をそのまま動かす。
+// VR と同じ書道の処理（筆圧・はらい・取り消し・ギャラリー・お手本など）をそのまま動かす。
 //   ・1本指（マウスの左ボタン・ペン）でなぞる … 視線に垂直な「書く面」の上をコントローラーが動き、トリガーを引いたのと同じ
 //       指・マウスはトリガーをいっぱいに引いたのと同じ（速く動かすと細くなるのは VR と同じ）。ペンは筆圧で太さが変わる
-//   ・指を離す … 離す直前の速さで、コントローラーを少しだけ先へ進める（あとは既存の「はらい」の処理にまかせる）
+//   ・指を離す … 離す直前の速さで、コントローラーを少しだけ先へ進める（あとは VR と同じ「はらい」の処理にまかせる）
 //   ・2本指で上下左右（中ボタン・Shift＋ドラッグ）… 上下左右に動く ／ ピンチ（ホイール）… 前後に動く。
 //       書く面も いっしょに動く（VR で体ごと動くのと同じ）。絵そのものは動かさない
 //   ・「🔁 まわす」… 光っているあいだは 1本指でなぞると まわる（書かない）。2本指でひねると かたむく
-//       （右ドラッグ・Alt＋ドラッグは いつでも まわす。Shift＋ホイールで かたむける）
-//   ・下のボタン … 色・もどす・おてほん・ギャラリーは、既存の関数を呼ぶ。「おわる」は もちかえる（fin）へ
+//       （右ドラッグ・Alt＋ドラッグは いつでも まわす。Shift＋ホイールで かたむける）。どれも モデルの中心のまわりを回る
+//   ・下のボタン … 色・もどす・おてほん・ギャラリーは、VR と同じ関数を呼ぶ。「おわる」は もちかえる（fin）へ
 // 作品展示（展示・なぞり書き・QR・共有）は VR だけ。画面版では使わない。
-// 既存コードとの接点：
+// ほかの処理との接点：
 //   reconcileInputSources() … XR セッションがなく画面版のときは scrFrame() で仮想のコントローラーをつなぐ
-//   onARSessionStart()      … 画面版では、作品展示の設定にかかわらず お手本を自動再生する
+//   onARSessionStart()      … 画面版でも、入ったときに こていの解除・お手本を消す を行う
 //   init()                  … default.json の読み込み完了を defaultFilesReady で待てる
 //   作品展示の読み込み       … VR の端末でないときは、ページを開いたときに自動で読み込まない
 // =====================================================================
@@ -8963,21 +8745,29 @@ const VIEW_PITCH = THREE.MathUtils.degToRad(-5);     // はじめの向き：向
 const VIEW_PITCH_MAX = THREE.MathUtils.degToRad(80); // 上下に 見わたせる角度
 const VIEW_FLOOR_Y = -1.6;              // 床（目の高さから m）。3段のときの下の段も 床の上に来る
 const VIEW_MOVE_R = 8.0;                // 動ける範囲：輪の中心から（作品の輪は 半径 EXHIBIT_RADIUS。外からも見られる）
-const VIEW_Y_MIN = VIEW_FLOOR_Y + 0.3, VIEW_Y_MAX = VIEW_FLOOR_Y + 6.0;   // 動ける範囲：高さ（床から 0.3m〜6m）
+const VIEW_Y_MIN = VIEW_FLOOR_Y - 3.0, VIEW_Y_MAX = VIEW_FLOOR_Y + 6.0;   // 動ける範囲：高さ（床の下 3m〜床の上 6m。下から見上げられる）
 const VIEW_REF_DIST = 2.5;              // 2本指で動くとき、この距離にある物が 指についてくる
 const VIEW_ZOOM_MIN = 0.65;             // たて長の画面では 少し広く映す（横に見える はばが せまくなりすぎないよう）
 const VIEW_SKIP_NO = 1;                 // works の image001 は まっしろなので「みる」では 出さない
-const VIEW_BACK_COLOR = 0xe4dcc8;       // 作品の裏（和紙色の無地の板）
+const VIEW_BACK_OPACITY = 0.3;          // 作品を裏から見たとき：和紙が すけて 墨が うっすら 裏返しに見える（0 で 見えない）
+const VIEW_ARRANGE_SEED = 7;            // くりかえして並べるときの 並び（いつも同じ並びにする）
 const VIEW_FLY_MS = 600;                // 「⊙ まんなか」へ動く時間
 // キービジュアル（管理者用：アドレスに ?kv を付けて「さくひんてんじを みる」を開いたときだけ）
 const VIEW_KV = new URLSearchParams(location.search).has("kv");
+// vfov：枠の たての画角（度）。画面の大きさに よらず 同じ写り方にする。
+// presets：おすすめの構図 [x, y, z, 左右の向き, 上下の向き]（輪の中心・目の高さが原点。「✨ おすすめ」で 順に切りかえ）
 const KV_SIZES = {
-    a3:  { w: 3508, h: 4961, label: "A3たて" },    // A3 縦・300dpi
-    web: { w: 3840, h: 2160, label: "Web16x9" }    // 16:9・4K
+    a3:  { w: 3508, h: 4961, label: "A3たて", vfov: 80,      // A3 縦・300dpi
+           presets: [[0, -0.25, 1.35, 0, 0.10],                  // 輪の中から 少し見上げる：お手本が 主役、まわりを 作品が かこむ
+                     [0, 1.6, 6.8, 0, -0.2]] },                  // 輪の外の 少し上から：灯籠のような 作品の輪。上と下に 文字を置ける
+    web: { w: 3840, h: 2160, label: "Web16x9", vfov: 60,     // 16:9・4K
+           presets: [[0, -1.2, 7.8, 0, 0.14],                    // 輪の外の 低い位置から：地平線の光に 作品の輪が うかぶ。左右に 文字を置ける
+                     [0, -0.1, 1.9, 0, 0.02]] }                  // 輪の中から 見わたす：作品に かこまれる 体験そのもの
 };
 const KV_TILE = 1024;                   // 書き出すときは この大きさ（px）ずつ 分けて描く
 const KV_SAMPLES = 4;                   // 書き出すときのアンチエイリアス（MSAA）
 const KV_FRAME_MARGIN = { top: 64, bottom: 76, side: 16 };   // 画面に出す枠の まわりの余白（上下のボタンのぶん）
+const KV_VIGNETTE = { inner: 0.55, alpha: 0.45 };   // 四すみを 暗くする（まん中から inner まで そのまま、すみで alpha）
 const SCR_WHEEL_TWIST = 0.0025;         // PC：Shift＋ホイールでひねる速さ（rad／ホイールの量）
 const SCR_GYRO_TAU = 0.05;              // みまわす：向きの手ぶれをならす時定数（秒）
 const SCR_GYRO_POLE = THREE.MathUtils.degToRad(75);    // みまわす：これより真上・真下を向いているあいだは、左右・かたむきを止める
@@ -9000,12 +8790,15 @@ const scrHomeTarget = new THREE.Vector3(0, 0, -SCR_DIST);   // もとの視点�
 // 視点＝指でまわした向き（scrBaseQuat）と位置（scrBasePos）。みまわす（スマホの向き）は scrGyroD を重ねる
 const scrBaseQuat = new THREE.Quaternion();
 const scrBasePos = new THREE.Vector3();
+// まわす中心（モデルの中心。まわしはじめに決める）。scrPivotOn が false なら 書く面の中心で まわす
+const scrPivot = new THREE.Vector3();
+let scrPivotOn = false;
 let scrFitZoom = 1, scrShiftY = 0;
 let scrCamDirty = true;
 const scrCtrl = new THREE.Group();   // 見えない右コントローラー
 scrCtrl.name = "screenController";
 scene.add(scrCtrl);
-// 既存の処理が読む形に合わせた仮想のゲームパッド（0＝トリガー。ほかのボタン・スティックは使わない）
+// VR の処理が読む形に合わせた仮想のゲームパッド（0＝トリガー。ほかのボタン・スティックは使わない）
 const scrPad = {
     connected: true, mapping: "xr-standard",
     buttons: Array.from({ length: 7 }, () => ({ value: 0, pressed: false, touched: false })),
@@ -9035,10 +8828,11 @@ let scrViewYaw = 0, scrViewPitch = 0;   // さくひんてんじを みる：指
 let viewSaved = null;            // さくひんてんじを みる あいだ かくした物の表示（もどすため）
 let viewLaidFor = null;          // 並べた作品（読み込みなおしたら 並べなおす）
 let viewGroup = null;            // 「みる」の作品の輪（作品展示の輪とは別。くりかえし・裏の板つき）
-let viewPlane = null, viewBackMat = null, viewMats = [];
+let viewPlane = null, viewMats = [];
 let viewCount = 0;               // 並べた作品の数（くりかえす前）
-let viewFly = null;              // 「⊙ まんなか」へ動いている { from, fromPitch, t0 }
+let viewFly = null;              // 「⊙ まんなか」・おすすめの構図へ動いている { from, to, fromYaw, toYaw, fromPitch, toPitch, t0 }
 let kvOn = false, kvSize = "a3", kvBusy = false;
+const kvPresetNext = { a3: 0, web: 0 };   // 「✨ おすすめ」で 次に使う構図
 let kvInk = null;                // キービジュアル：輪の中心に浮かべる お手本（黒い墨）
 let scrTouchLock = false;        // 2本指の操作のあと、指を全部離すまで書かない
 let scrPinchMid = { x: 0, y: 0 }, scrPinchDist = 0;
@@ -9065,7 +8859,7 @@ const scrEul = new THREE.Euler();
 const SCR_AX = new THREE.Vector3(1, 0, 0), SCR_AY = new THREE.Vector3(0, 1, 0), SCR_AZ = new THREE.Vector3(0, 0, 1);
 const SCR_Q_BACK = new THREE.Quaternion(-Math.SQRT1_2, 0, 0, Math.SQRT1_2);   // 画面の裏側を見る向き（x軸まわり −90°）
 let scrGuideBoundsFor = null, scrGuideBoundsVal = null;
-let scrCenteredFor = null;       // 画面のまん中へ移しずみの再生データ（メニューの「ファイルから読込」）
+let scrCenteredFor = null;       // 画面のまん中へ移しずみの再生データ（「さくひんの ファイル」の「ファイルから よみこむ」）
 // 画面の部品
 const scrUI = document.getElementById("scrUI");
 const scrEl = {
@@ -9088,6 +8882,7 @@ const scrEl = {
     kvPanel: document.getElementById("kvPanel"),
     kvFrame: document.getElementById("kvFrame"),
     kvSave: document.getElementById("kvSaveBtn"),
+    kvPreset: document.getElementById("kvPresetBtn"),
     help: document.getElementById("scrHelpModal")
 };
 const scrShown = { undo: null, ink: -1, inkEmpty: null, color: "", guide: null, galSel: null };
@@ -9163,7 +8958,7 @@ function scrFrame(){
     scrCtrl.quaternion.copy(camera.quaternion);   // コントローラーの前（-Z）＝画面の奥
     scrCtrl.updateMatrixWorld(true);
 
-    // 既存の reconcileInputSources() と同じように右手（ふで）をつなぐ
+    // VR の reconcileInputSources() と同じように右手（ふで）をつなぐ
     if(rightController !== scrCtrl){
         if(rightController) detachBrushFrom(rightController);
         rightController = scrCtrl;
@@ -9176,7 +8971,7 @@ function scrFrame(){
     leftController = null; leftGamepad = null;
     if(brushGroup) brushGroup.visible = false;   // 筆の模型は出さない（指・ペンが筆）
 
-    scrUpdateUI(now);
+    scrUpdateUI();
 }
 
 // ===== カメラ =====
@@ -9200,7 +8995,9 @@ function scrApplyCamera(){
     scrSetProjection(camera, window.innerWidth, window.innerHeight, scrFitZoom);
 }
 
-// 画面を基準にまわす（「🔁 まわす」の1本指・2本指のひねり・右ドラッグ・Shift＋ホイール）。視点が「書く面の中心」のまわりを回る
+// 画面を基準にまわす（「🔁 まわす」の1本指・2本指のひねり・右ドラッグ・Shift＋ホイール）。
+// 視点が「モデルの中心」（scrCapturePivot() で決めた点）のまわりを回る。モデルは画面の同じ場所で その場で回って見える
+// さくひんてんじを みる ときは、その場で 見わたす（モデルの中心は 使わない）
 //   ax：画面の横の線まわり ／ ay：画面の縦の線まわり ／ az：画面の奥へ向かう線まわり（どれもカメラが回る角度）
 function scrRotateView(ax, ay, az){
     if(scrView){
@@ -9212,12 +9009,14 @@ function scrRotateView(ax, ay, az){
         return;
     }
     const q = scrComposeQuat(scrQ1);
-    scrV1.set(0, 0, -SCR_DIST).applyQuaternion(q).add(scrBasePos);      // 回る中心（書く面の中心）
+    if(scrPivotOn) scrV1.copy(scrPivot);
+    else scrV1.set(0, 0, -SCR_DIST).applyQuaternion(q).add(scrBasePos);   // モデルがないときは 書く面の中心
+    scrV2.copy(scrBasePos).sub(scrV1).applyQuaternion(scrQ2.copy(q).invert());   // 中心から見たカメラの位置（カメラの向きの座標）
     q.multiply(scrQ2.setFromAxisAngle(SCR_AY, ay));
     q.multiply(scrQ2.setFromAxisAngle(SCR_AX, ax));
     q.multiply(scrQ2.setFromAxisAngle(SCR_AZ, az));
     q.normalize();
-    scrBasePos.set(0, 0, SCR_DIST).applyQuaternion(q).add(scrV1);       // 中心から同じ距離に
+    scrBasePos.copy(scrV2).applyQuaternion(q).add(scrV1);
     if(scrGyroOn){
         // みまわしているぶんを取りのぞいて「指でまわした向き」として覚える
         q.premultiply(scrQ2.setFromAxisAngle(SCR_AY, -scrGyroD.y));
@@ -9228,28 +9027,66 @@ function scrRotateView(ax, ay, az){
     scrCamDirty = true;
 }
 
+// まわしはじめに、まわす中心（モデルの中心）を決める（さくひんてんじを みる ときは その場で見わたすので 決めない）
+function scrCapturePivot(){
+    scrPivotOn = !scrView && scrModelCenter(scrPivot);
+}
+
+// モデルの中心（ワールド）：書いた線を囲む箱のまん中（VR の「絵をまわす」と同じ求め方）。
+// 再生中は、再生し終わったときの絵で求める。線がなければ 出ているお手本で求め、どちらもなければ false
+function scrModelCenter(out){
+    let found;
+    if(replayActive && replayData){
+        stampBox.makeEmpty();
+        for(let i = 0; i < replayData.count; i++) boxAddStamp(replayData.matrices[i].elements, 0);
+        found = !stampBox.isEmpty();
+        if(found) stampBox.getCenter(out);
+    } else {
+        found = drawingCenterLocal(out);
+    }
+    if(found){
+        textGroup.updateMatrixWorld(true);
+        out.applyMatrix4(textGroup.matrixWorld);
+        return true;
+    }
+    if(isGuideShown()){
+        stampBox.makeEmpty();
+        for(let i = 0; i < guideTotal; i++) boxAddStamp(guideWorldMatrices[i].elements, 0);
+        if(!stampBox.isEmpty()){
+            stampBox.getCenter(out);
+            return true;
+        }
+    }
+    return false;
+}
+
 // 上下左右・前後に動く（2本指・中ボタン・Shift＋ドラッグ・ホイール）。書く面も いっしょに動く
 //   dx, dy：画面の上で動かした量（px。書く面の上の絵が 指についてくる向き）／ fwd：前へ進む量（m）
 //   書く面の中心が、はじめの位置から 左右・上下 SCR_MOVE_SIDE、前後 SCR_MOVE_DEPTH の中に とどまるようにする
+//   （モデルの中心で まわしたために もう外にいるときは、それより外へは動かさない。中へ引きもどしはしない）
+//   さくひんてんじを みる ときは、輪の中心から VIEW_MOVE_R（輪の外も）と、高さ VIEW_Y_MIN〜VIEW_Y_MAX の中だけ
 function scrMoveView(dx, dy, fwd){
     const k = scrPxToM();
     const q = scrComposeQuat(scrQ1);
+    scrV2.set(0, 0, -SCR_DIST).applyQuaternion(scrBaseQuat).add(scrBasePos);   // 動く前の 書く面の中心
     scrBasePos.add(scrV1.set(-dx * k, dy * k, -fwd).applyQuaternion(q));
     if(scrView){
-        // さくひんてんじ：輪の中心から VIEW_MOVE_R（輪の外も）と、高さ VIEW_Y_MIN〜VIEW_Y_MAX の中だけ
         const r = Math.hypot(scrBasePos.x, scrBasePos.z);
         if(r > VIEW_MOVE_R){ scrBasePos.x *= VIEW_MOVE_R / r; scrBasePos.z *= VIEW_MOVE_R / r; }
         scrBasePos.y = THREE.MathUtils.clamp(scrBasePos.y, VIEW_Y_MIN, VIEW_Y_MAX);
         scrCamDirty = true;
         return;
     }
-    scrV1.set(0, 0, -SCR_DIST).applyQuaternion(scrBaseQuat).add(scrBasePos);   // 書く面の中心
-    scrV2.copy(scrV1);
-    scrV2.x = THREE.MathUtils.clamp(scrV2.x, scrHomeTarget.x - SCR_MOVE_SIDE, scrHomeTarget.x + SCR_MOVE_SIDE);
-    scrV2.y = THREE.MathUtils.clamp(scrV2.y, scrHomeTarget.y - SCR_MOVE_SIDE, scrHomeTarget.y + SCR_MOVE_SIDE);
-    scrV2.z = THREE.MathUtils.clamp(scrV2.z, scrHomeTarget.z - SCR_MOVE_DEPTH, scrHomeTarget.z + SCR_MOVE_DEPTH);
-    scrBasePos.add(scrV2.sub(scrV1));
+    scrV1.set(0, 0, -SCR_DIST).applyQuaternion(scrBaseQuat).add(scrBasePos);   // 動いたあとの 書く面の中心
+    scrBasePos.x += scrClampMove(scrV1.x, scrV2.x, scrHomeTarget.x, SCR_MOVE_SIDE)  - scrV1.x;
+    scrBasePos.y += scrClampMove(scrV1.y, scrV2.y, scrHomeTarget.y, SCR_MOVE_SIDE)  - scrV1.y;
+    scrBasePos.z += scrClampMove(scrV1.z, scrV2.z, scrHomeTarget.z, SCR_MOVE_DEPTH) - scrV1.z;
     scrCamDirty = true;
+}
+
+// v を home ± range に入れる。動く前の値 v0 が その外にあるときは、v0 までは ゆるす
+function scrClampMove(v, v0, home, range){
+    return THREE.MathUtils.clamp(v, Math.min(home - range, v0), Math.max(home + range, v0));
 }
 
 // 画面の1px が 書く面（さくひんてんじでは VIEW_REF_DIST 先）の上で何 m か
@@ -9283,6 +9120,11 @@ function scrSetProjection(cam, w, h, zoom){
 function scrComputeFit(){
     let cw = SCR_FIT_DEFAULT, ch = SCR_FIT_DEFAULT;
     scrShiftY = 0;
+    if(scrView && kvOn){   // キービジュアル：枠の たての画角を KV_SIZES の vfov に（画面の大きさに よらない）
+        const r = kvFrameRect(), half = THREE.MathUtils.degToRad(KV_SIZES[kvSize].vfov / 2);
+        scrFitZoom = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (r.h / r.sh) / Math.tan(half);
+        return;
+    }
     if(scrView){
         scrFitZoom = THREE.MathUtils.clamp(Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), VIEW_ZOOM_MIN, 1);
         return;
@@ -9514,9 +9356,9 @@ function scrPinchMove(){
     // ひねり（「🔁 まわす」のときだけ）：はっきりひねってから かたむけはじめる（画面の上で右回りにひねると、絵も右回り）
     const da = scrWrapAngle(ang - scrPinchAng);
     scrPinchAng = ang;
-    if(scrRotateOn && !scrView){
+    if(scrRotateOn && !scrView){   // さくひんてんじを みる ときは ひねらない（地平線を かたむけない）
         if(scrTwistOn) scrRotateView(0, 0, da);
-        else if(Math.abs(scrTwistAcc += da) > SCR_TWIST_START) scrTwistOn = true;
+        else if(Math.abs(scrTwistAcc += da) > SCR_TWIST_START){ scrTwistOn = true; scrCapturePivot(); }
     }
     // 上下左右に動かす：絵が指についてくる向きに動く ／ ひろげる：前へ・ちぢめる：うしろへ
     const fwd = (scrPinchDist > 20 && d > 20) ? scrPinchForward(scrPinchDist, d) : 0;
@@ -9544,7 +9386,7 @@ function scrBeginDraw(e, now){
     scrSamples.length = 0;    // 位置は次のフレームで決まる（scrFrame）
 }
 
-// 書いている途中で2本目の指が来た：書きはじめたばかりなら、その1画は取り消す（既存の「ジェスチャで1画を取り消す」）。
+// 書いている途中で2本目の指が来た：書きはじめたばかりなら、その1画は取り消す（VR の「ジェスチャで1画を取り消す」と同じ）。
 // しばらく書いていたなら、はらいを出さずにふつうに終わる
 function scrEndDrawForGesture(now){
     scrDrawId = null;
@@ -9603,6 +9445,7 @@ function scrSetRotate(on){
 function scrBeginOrbit(kind, e){
     scrOrbit = kind;
     scrOrbitId = e.pointerId;
+    if(kind === "rotate") scrCapturePivot();
 }
 
 function scrOnMove(e){
@@ -9636,7 +9479,6 @@ function scrOnUp(e, cancelled){
     if(!screenMode) return;
     if(!scrPointers.has(e.pointerId)) return;
     scrPointers.delete(e.pointerId);
-    const now = performance.now();
     if(e.pointerId === scrDrawId){
         if(!cancelled){
             scrDrawClient.x = e.clientX;
@@ -9665,7 +9507,7 @@ function scrOnWheel(e){
     // Shift＋ホイールは、ブラウザによって横スクロール（deltaX）として届く
     let dy = e.shiftKey ? (e.deltaY || e.deltaX) : e.deltaY;
     if(e.deltaMode === 1) dy *= 16; else if(e.deltaMode === 2) dy *= 400;
-    if(e.shiftKey){ scrRotateView(0, 0, dy * SCR_WHEEL_TWIST); return; }   // Shift＋ホイール：ひねる
+    if(e.shiftKey){ scrCapturePivot(); scrRotateView(0, 0, dy * SCR_WHEEL_TWIST); return; }   // Shift＋ホイール：ひねる
     scrMoveView(0, 0, scrPinchForward(1, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015))));   // 前後に動く（ctrlKey：トラックパッドのピンチ）
 }
 
@@ -9738,7 +9580,6 @@ function scrCenterLoaded(){
     if(scrShiftY === 0 && dz === 0) return;
     textGroup.matrix.premultiply(new THREE.Matrix4().makeTranslation(0, -scrShiftY, -dz));
     textGroup.updateMatrixWorld(true);
-    bbDirty = true;
 }
 
 // ギャラリーの絵をよびだす
@@ -9858,7 +9699,7 @@ function scrRefreshButtons(){
 }
 
 // 毎フレーム：変わったところだけ書きかえる
-function scrUpdateUI(now){
+function scrUpdateUI(){
     const canUndo = !replayActive && strokeStack.length - bakedStrokeCount > 0;
     if(canUndo !== scrShown.undo){
         scrShown.undo = canUndo;
@@ -9926,12 +9767,12 @@ function scrEnter(view){
         return;
     }
     scrToast(touch ? "1本ゆびで かく ／ 2本ゆびで うごく" : "ドラッグで かく ／ ホイールで 前後に うごく", 3500);
-    // VR に入ったときと同じ準備（こていの解除・ギャラリーのお手本・お手本の自動再生）。default.json を読み終えてから
+    // VR に入ったときと同じ準備（こていの解除・お手本を消す）。default.json を読み終えてから
     defaultFilesReady.then(() => {
         if(!screenMode || session !== scrSession) return;
-        scrComputeFit();     // お手本の大きさに合わせて映し方を決めてから置く
+        scrComputeFit();     // お手本の大きさに合わせて映し方を決める
         scrApplyCamera();
-        // メニューの「ファイルから読込」で再生を待っている絵は、画面のまん中へ移す
+        // 「さくひんの ファイル」の「ファイルから よみこむ」で再生を待っている絵は、画面のまん中へ移す
         if(replayActive && replayData && scrCenteredFor !== replayData){
             scrCenteredFor = replayData;
             scrCenterLoaded();
@@ -9967,7 +9808,7 @@ function scrExit(){
     document.body.classList.remove("scr-on");
     renderer.domElement.classList.remove("scr-canvas");
     document.getElementById("startScreen").style.display = "";
-    // カメラをもとにもどす（VR の入室や、メニューでの「ファイルから読込」の置き場所が VR と同じになるように）
+    // カメラをもとにもどす（VR の入室や、メニューでの「ファイルから よみこむ」の置き場所が VR と同じになるように）
     camera.clearViewOffset();
     camera.zoom = 1;
     camera.position.copy(SCR_HOME);
@@ -9979,14 +9820,15 @@ function scrExit(){
 
 // ===== さくひんてんじを みる（PC・スマホ）=====
 // 作品展示と同じ並べ方（半径 EXHIBIT_RADIUS・12枚×3段）で、works フォルダの作品だけを 輪に並べる
-// （来場者が共有した作品・この端末の作品は出さない。image001 は出さない）。足りないときは 番号順に くりかえして 36枚にする。
-// 作品の裏は 和紙色の無地の板（輪の外から見たとき）。作品展示の輪とは べつに作るので、VR の作品展示には かかわらない。
-// 書いた線・お手本は かくし、VR の景色を出す。メニューにもどると もとにもどす
+// （来場者が共有した作品・この端末の作品は出さない。image001 は出さない）。足りないときは くりかえして 36枚にする（viewArrange）。
+// 作品を裏から見たときは、和紙が すけて 墨が うっすら 裏返しに見える（VIEW_BACK_OPACITY）。
+// 作品展示の輪とは べつに作るので、VR の作品展示には かかわらない。
+// 書いた線・お手本は かくし、夕暮れから夜の景色（VIEW_COL）を出す。メニューにもどると もとにもどす
 function viewStart(){
     viewSaved = { ink: textGroup.visible, guide: guideMesh ? guideMesh.visible : null };
     textGroup.visible = false;
     if(guideMesh) guideMesh.visible = false;
-    vrEnvEnsure();
+    vrEnvEnsure(VIEW_COL);
     vrEnv.group.visible = true;
     vrFloorY = VIEW_FLOOR_Y;
     vrEnvPrevT = 0;
@@ -10019,36 +9861,75 @@ function viewStop(){
     kvSetOn(false);
 }
 
+// 36の枠に どの作品を置くか（作品の番号 0〜n-1 を返す）。
+// はじめの1回りは 番号順。くりかえす枠には、使った回数の少ない作品から、となり・ななめ上・2段上（同じ たての列）と
+// 同じ作品が来ないように選ぶ（VIEW_ARRANGE_SEED で いつも同じ並び）
+function viewArrange(n){
+    const per = EXHIBIT_PER_TIER, total = per * EXHIBIT_MAX_TIERS;
+    let seed = VIEW_ARRANGE_SEED >>> 0;
+    const rnd = () => {   // 決まった並びの乱数（mulberry32）
+        seed = (seed + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const used = new Array(n).fill(0), out = [];
+    for(let s = 0; s < total; s++){
+        if(s < n){ out.push(s); used[s]++; continue; }
+        const t = Math.floor(s / per), i = s % per, near = new Set();
+        if(i > 0) near.add(out[s - 1]);
+        if(i === per - 1) near.add(out[t * per]);   // 輪なので 段の最後は はじめの となり
+        if(t > 0){   // 奇数の段は 半分ずれているので、ななめ上の2つ
+            const up = (t % 2 === 1) ? [i, (i + 1) % per] : [(i + per - 1) % per, i];
+            for(const j of up) near.add(out[(t - 1) * per + j]);
+        }
+        if(t > 1) near.add(out[(t - 2) * per + i]);
+        let best = 0, bestKey = Infinity;
+        for(let k = 0; k < n; k++){
+            const key = used[k] * 10 + (near.has(k) ? 1000 : 0) + rnd();
+            if(key < bestKey){ bestKey = key; best = k; }
+        }
+        used[best]++;
+        out.push(best);
+    }
+    return out;
+}
+
 // 作品の輪を作る（読み込みなおしたら 作りなおす。テクスチャは 作品展示と共有なので 消さない）
 function viewLayout(){
     if(!viewGroup){
         viewGroup = new THREE.Group();
         viewPlane = new THREE.PlaneGeometry(1, 1);
-        viewBackMat = new THREE.MeshBasicMaterial({ color: VIEW_BACK_COLOR, toneMapped: false });
         scene.add(viewGroup);
     }
     for(const g of viewGroup.children.slice()) viewGroup.remove(g);
     for(const m of viewMats) m.dispose();
     viewLaidFor = exImageWorks;
     const src = exImageWorks.filter(w => w.no !== VIEW_SKIP_NO);   // 番号順
-    viewMats = src.map(w => new THREE.MeshBasicMaterial({ map: w.texture, toneMapped: false }));
+    const fronts = src.map(w => new THREE.MeshBasicMaterial({ map: w.texture, toneMapped: false }));
+    const backs = VIEW_BACK_OPACITY > 0 ? src.map(w => new THREE.MeshBasicMaterial({
+        map: w.texture, side: THREE.BackSide, transparent: true, opacity: VIEW_BACK_OPACITY, depthWrite: false, toneMapped: false
+    })) : [];
+    viewMats = fronts.concat(backs);
     viewCount = src.length;
     if(!src.length) return;
     const per = EXHIBIT_PER_TIER, R = EXHIBIT_RADIUS;
+    const order = viewArrange(src.length);
     for(let t = 0; t < EXHIBIT_MAX_TIERS; t++){
         const y = ((EXHIBIT_MAX_TIERS - 1) / 2 - t) * EXHIBIT_TIER_SPACING;   // 上の段から。中央の段が目の高さ（作品展示と同じ）
         const offset = (t % 2 === 1) ? Math.PI / per : 0;
         for(let i = 0; i < per; i++){
-            const k = (t * per + i) % src.length, w = src[k];
+            const k = order[t * per + i], w = src[k];
             const ww = Math.min(EXHIBIT_FIT_W, EXHIBIT_FIT_H * w.aspect), hh = ww / w.aspect;
-            const front = new THREE.Mesh(viewPlane, viewMats[k]);
-            front.scale.set(ww, hh, 1);
-            const back = new THREE.Mesh(viewPlane, viewBackMat);
-            back.scale.set(ww, hh, 1);
-            back.rotation.y = Math.PI;
-            back.position.z = -0.002;
             const g = new THREE.Group();
-            g.add(front, back);
+            const front = new THREE.Mesh(viewPlane, fronts[k]);
+            front.scale.set(ww, hh, 1);
+            g.add(front);
+            if(backs.length){   // 裏から見たとき（同じ板の裏面。うっすら 裏返しの墨）
+                const back = new THREE.Mesh(viewPlane, backs[k]);
+                back.scale.set(ww, hh, 1);
+                g.add(back);
+            }
             const a = offset + i * Math.PI * 2 / per;
             g.position.set(Math.sin(a) * R, y, -Math.cos(a) * R);
             g.lookAt(0, 0, 0);   // 輪の中心（目の高さ）に表を向ける
@@ -10057,19 +9938,28 @@ function viewLayout(){
     }
 }
 
-// 「⊙ まんなか」：輪の中心・目の高さへ すっと動く（左右の向きは そのまま、上下は 水平に）
-function viewGoCenter(){
-    viewFly = { from: scrBasePos.clone(), fromPitch: scrViewPitch, t0: performance.now() };
+// 決めた場所・向きへ VIEW_FLY_MS かけて すっと動く
+function viewFlyTo(x, y, z, yaw, pitch){
+    let dy = yaw - scrViewYaw;
+    dy -= Math.round(dy / (Math.PI * 2)) * Math.PI * 2;   // 近いほうへ まわる
+    viewFly = { from: scrBasePos.clone(), to: new THREE.Vector3(x, y, z), fromYaw: scrViewYaw, toYaw: scrViewYaw + dy,
+                fromPitch: scrViewPitch, toPitch: pitch, t0: performance.now() };
 }
 
-// 毎フレーム：読み込みが終わったら並べ、「まんなか」へ動かし、下に 作品の数・読み込みのようすを出す
+// 「⊙ まんなか」：輪の中心・目の高さへ（左右の向きは そのまま、上下は 水平に）
+function viewGoCenter(){
+    viewFlyTo(0, 0, 0, scrViewYaw, 0);
+}
+
+// 毎フレーム：読み込みが終わったら並べ、「まんなか」・おすすめの構図へ動かし、下に 作品の数・読み込みのようすを出す
 function viewTick(){
     if(!scrView) return;
     if(viewFly){
         const u = Math.min(1, (performance.now() - viewFly.t0) / VIEW_FLY_MS);
         const e = u * u * (3 - 2 * u);
-        scrBasePos.copy(viewFly.from).multiplyScalar(1 - e);
-        scrViewPitch = viewFly.fromPitch * (1 - e);
+        scrBasePos.lerpVectors(viewFly.from, viewFly.to, e);
+        scrViewYaw = THREE.MathUtils.lerp(viewFly.fromYaw, viewFly.toYaw, e);
+        scrViewPitch = THREE.MathUtils.lerp(viewFly.fromPitch, viewFly.toPitch, e);
         scrBaseQuat.setFromEuler(scrE1.set(scrViewPitch, scrViewYaw, 0, "YXZ"));
         scrCamDirty = true;
         if(u >= 1) viewFly = null;
@@ -10085,8 +9975,10 @@ function viewTick(){
 }
 
 // ===== キービジュアル（管理者用）=====
-// 「📷 キービジュアル」で 大きさ（A3たて／Web16:9）を選ぶと、画面に その枠が出る。操作で構図を決めて「💾 ほぞん」で PNG を保存する。
-// 枠の中と同じ見え方で、決めた大きさに 描きなおす（KV_TILE ずつ 分けて描いて つなぐ）。輪の中心には お手本を黒い墨で浮かべる
+// 「📷 キービジュアル」で 大きさ（A3たて／Web16:9）を選ぶと、画面に その枠が出る（画角は 大きさごとに決まっている）。
+// 「✨ おすすめ」で おすすめの構図へ動き、操作で ととのえて「💾 ほぞん」で PNG を保存する。
+// 枠の中と同じ見え方で、決めた大きさに 描きなおす（KV_TILE ずつ 分けて描いて つなぎ、四すみを 少し暗くする）。
+// 輪の中心には お手本を黒い墨で浮かべる
 function kvSetOn(on){
     kvOn = on && VIEW_KV;
     scrEl.kvPanel.hidden = !kvOn;
@@ -10094,6 +9986,18 @@ function kvSetOn(on){
     scrEl.kvBtn.classList.toggle("on", kvOn);
     for(const b of scrEl.kvPanel.querySelectorAll("[data-kv]")) b.classList.toggle("on", b.dataset.kv === kvSize);
     if(kvOn) kvShowFrame();
+    if(screenMode){   // 画角（キービジュアルの枠に合わせる／もどす）
+        scrComputeFit();
+        scrApplyCamera();
+    }
+}
+
+// 「✨ おすすめ」：いまの大きさの おすすめの構図へ（押すたびに 次の構図）
+function kvNextPreset(){
+    const list = KV_SIZES[kvSize].presets, i = kvPresetNext[kvSize] % list.length;
+    kvPresetNext[kvSize] = i + 1;
+    viewFlyTo(...list[i]);
+    scrToast(`おすすめの構図 ${i + 1}／${list.length}`, 1800);
 }
 
 // 画面の上の 枠（CSS の px）。上下のボタンを よけて、まん中に できるだけ大きく
@@ -10111,6 +10015,20 @@ function kvShowFrame(){
     const r = kvFrameRect();
     const st = scrEl.kvFrame.style;
     st.left = r.x + "px"; st.top = r.y + "px"; st.width = r.w + "px"; st.height = r.h + "px";
+    st.background = `radial-gradient(ellipse at center, rgba(0,0,0,0) ${KV_VIGNETTE.inner * 100}%, rgba(0,0,0,${KV_VIGNETTE.alpha}) 100%)`;   // 書き出しと同じ 四すみの暗さ
+}
+
+// 書き出した絵に 四すみの暗さを重ねる（CSS の radial-gradient ellipse・farthest-corner と同じ形）
+function kvVignette(ctx, W, H){
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(W / 2 * Math.SQRT2, H / 2 * Math.SQRT2);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(KV_VIGNETTE.inner, "rgba(0,0,0,0)");
+    g.addColorStop(1, `rgba(0,0,0,${KV_VIGNETTE.alpha})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
 }
 
 // 輪の中心（目の高さ）に、お手本の字を 書いたときと同じ向きで 黒い墨で浮かべる（字の まん中を 中心に合わせる）
@@ -10177,6 +10095,7 @@ async function kvRender(W, H){
         if(dustMat) dustMat.size = dustSize;
         rt.dispose();
     }
+    kvVignette(ctx, W, H);
     return new Promise((res, rej) => out.toBlob(b => b ? res(b) : rej(new Error("PNG を作れませんでした")), "image/png"));
 }
 
@@ -10220,6 +10139,7 @@ async function kvSave(){
         b.addEventListener("click", () => { kvSize = b.dataset.kv; kvSetOn(true); });
     }
     scrEl.kvSave.addEventListener("click", kvSave);
+    scrEl.kvPreset.addEventListener("click", kvNextPreset);
     scrEl.rotate.addEventListener("click", () => {
         scrSetRotate(!scrRotateOn);
         scrToast(scrRotateOn ? "1本ゆびで なぞると まわる（もういちど おすと かく に もどる）" : "かく に もどりました", 2200);
@@ -10298,8 +10218,8 @@ async function kvSave(){
 // QR：開始画面の「QRコード」が「する」で、受け取りQRの設定（GAS）がある端末だけ（Code.gs はそのまま使う）。
 // VR のボタンは、作品展示と同じ部品。レイは使わず、スティックで えらんで A で決定（作品展示④と同じ。exTickPick）。
 //   「もちかえる？」では B（みじかく おす）で「つづける」。
-// 既存コードとの接点：
-//   render()            … finUpdate() が true のフレームは、既存の入力処理を止める（作品展示と同じしくみ）
+// ほかの処理との接点：
+//   render()            … finUpdate() が true のフレームは、ふつうの入力処理を止める（作品展示と同じしくみ）
 //   checkUndo()         … B ながおしで exOpenDrawAsk()（作品展示の③）・finOpenFromLongB() を呼ぶ（どちらも false なら ぜんぶけす）
 //   exCaptureUserWork() … 紙の色を capPaperHex() で決める（作品展示の画像も同じルール）
 // =====================================================================
@@ -10320,7 +10240,7 @@ let finWork = null;       // できた画像 { canvas, W, H, blob, url, fileName
 let finVR = null;         // VR の表示物（はじめて使うときに作る）
 let finQrKey = "";        // VR の QR に いま描いてある中身
 let finLibWaiting = false; // 画面版：QR のライブラリを読み終えたら表示を更新する
-let finAskCont = null;     // 「もちかえる？」を出したときの「よびだした さくひんの つづき」 { item, modified }（なければ null）
+let finAskCont = null;     // 「もちかえる？」を出したときの「よびだした さくひんの つづき」 { modified }（なければ null）
 let finGalResult = null;   // さいごに ギャラリーへ のこした結果 "added"／"replaced"／"same"（のこせなかったら null）
 let finMsgUntil = 0, finMsgAfter = null;   // VR の おしらせ：消える時刻と、消えたあとに すること
 const finCapMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });   // 写すとき：光の当たり方をなくし、墨の色そのままに
@@ -10560,13 +10480,9 @@ function finClearDrawing(){
     clearGuide();
 }
 
-// 最初から：画面版は視点をもどし、お手本の表示が「する」なら お手本を最初から再生する
+// 最初から：画面版は視点をもどす
 function finStartOver(){
     if(screenMode){ scrResetView(); scrApplyCamera(); }
-    if(showDefaultText && defaultGalleryData){
-        startGuideReplay();
-        currentGalleryIndex = -1;   // お手本は ギャラリーの枠では ない
-    }
 }
 
 function finHasDrawing(){
@@ -10720,7 +10636,7 @@ function finEnsureVR(){
     galPanel.renderOrder += 20;
     gal.add(galPanel);
     finVR = { root, ask, askPanel, askBtns, btnTake, btnTakeNew, btnDiscard, btnContinue,
-              show, work, img, border, info, btnEnd, qr, qrCanvas, qrTex, qrImg, qrPanel, btnRetry,
+              show, img, border, info, btnEnd, qr, qrCanvas, qrTex, qrImg, qrPanel, btnRetry,
               msg, msgPanel, gal, galPanel, galTiles: [] };
     return finVR;
 }
@@ -10731,7 +10647,7 @@ function finFrontPose(dist, drop){
     const yaw = Math.atan2(-forward.x, -forward.z);   // 表（+Z）をプレイヤーへ向ける
     const center = pos.clone().addScaledVector(forward, dist);
     center.y = pos.y - drop;
-    return { center, yaw, quat: new THREE.Quaternion().setFromAxisAngle(EX_AXIS_Y, yaw) };
+    return { center, quat: new THREE.Quaternion().setFromAxisAngle(EX_AXIS_Y, yaw) };
 }
 
 // 「もちかえる？」：題のパネルの下に、ボタンを縦に3つ（よびだした さくひんの つづきなら4つ）
@@ -10831,7 +10747,7 @@ function finTickShowVR(){
     if(view.retry) v.btnRetry.position.set(0, v.qrPanel.position.y - ph / 2 - 0.03 - EXHIBIT_BTN_H / 2, 0.01);
 }
 
-// 毎フレーム（render() から）。VR で「もちかえる？」・できた画像を出しているあいだ true（既存の入力処理を止める）
+// 毎フレーム（render() から）。VR で「もちかえる？」・できた画像を出しているあいだ true（ふつうの入力処理を止める）
 function finUpdate(){
     if(!finState || !finVR || !renderer.xr.isPresenting) return false;
     const now = performance.now();
@@ -10849,7 +10765,7 @@ function finUpdate(){
     if(brushGroup) brushGroup.visible = false;
     if(exRoot) exRoot.visible = true;   // 作品展示と共通の部品（メッセージなど）を見せる
     if(finState === "leave"){
-        // ボタンを全部離すまで、既存の描画などを止めておく（押しっぱなしで線が出ないように）
+        // ボタンを全部離すまで、ふつうの描画などを止めておく（押しっぱなしで線が出ないように）
         if(exAllReleased()) finEndLeave();
         keepPrev();
         return true;
@@ -10910,7 +10826,7 @@ function finLeave(){
 function finEndLeave(){
     finState = null;
     finGate = false;
-    exSyncExistingInputState();   // 既存の「前フレームの押下状態」をいまに合わせる（離した瞬間に もどす などが動かないように）
+    exSyncExistingInputState();   // ふつうの入力処理の「前フレームの押下状態」をいまに合わせる（離した瞬間に もどす などが動かないように）
     if(brushGroup) brushGroup.visible = !operationLocked;
     exHideRay();
     if(exRoot && exState === EX_OFF) exRoot.visible = !!(exMsgMesh && exMsgMesh.visible);
@@ -11119,12 +11035,11 @@ function galHashFromData(matrices, colors, count){
     return hash;
 }
 
-// いま書いているのが「よびだした さくひんの つづき」か。{ item, modified }（ちがえば null）
+// いま書いているのが「よびだした さくひんの つづき」か。{ modified }（ちがえば null）
 function galContinuation(){
     if(!galRecalled || !finHasDrawing()) return null;
-    const item = galUserItems().find(g => g.id === galRecalled.id);
-    if(!item) return null;
-    return { item, modified: computeDrawingHash() !== galRecalled.hash };
+    if(!galUserItems().some(g => g.id === galRecalled.id)) return null;
+    return { modified: computeDrawingHash() !== galRecalled.hash };
 }
 
 // 線を消す前に、いまの 3D を おぼえる
@@ -11283,7 +11198,7 @@ function tenjiSave3D(id, created, snap){
         exDbRunStore(TENJI_DB_STORE, "readwrite", st => st.put(rec));
     }, 600);
 }
-// しまってある 3D（m・c の ならび）→ JSON（「📂 ファイルから読込」で よめる形）
+// しまってある 3D（m・c の ならび）→ JSON（「ファイルから よみこむ」で よめる形）
 function galRecordToJson(r, source){
     const r6 = v => Math.round(v * 1e6) / 1e6, r4 = v => Math.round(v * 1e4) / 1e4;
     const matrices = new Array(r.count), colors = new Array(r.count);
@@ -11707,7 +11622,7 @@ function galDownloadBlob(blob, name){
     setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-// のこした さくひん → JSON（「📂 ファイルから読込」で そのまま よめる形。id と作った時刻も入れる）
+// のこした さくひん → JSON（「ファイルから よみこむ」で そのまま よめる形。id と作った時刻も入れる）
 function galToJson(g){
     const r6 = v => Math.round(v * 1e6) / 1e6, r4 = v => Math.round(v * 1e4) / 1e4;
     return {
@@ -11811,7 +11726,7 @@ async function galDownloadZip(range, kind){
     return true;
 }
 
-// 「📂 ファイルから読込」で ZIP を えらんだとき：3d/ の さくひんを ギャラリーに もどす（あたらしい GAL_MAX こ まで）
+// 「ファイルから よみこむ」で ZIP を えらんだとき：3d/ の さくひんを ギャラリーに もどす（あたらしい GAL_MAX こ まで）
 async function galImportZip(file){
     let ents;
     try { ents = await zipRead(file); }
@@ -11843,7 +11758,7 @@ async function galImportZip(file){
 }
 
 // =====================================================================
-// ===== 「📦 のこした さくひん」（メイン画面）と「📦 てんじの さくひん」（管理用）の ダウンロード・けす =====
+// ===== 「🗂️ さくひんの ファイル」（メイン画面）と「📦 てんじの さくひん」（管理用）の ダウンロード・けす =====
 // おなじ画面を 種類で かえて使う。はんい（きょう／きのうまで／ぜんぶ）で ZIP に まとめる・この端末から けす。
 // てんじの「全体から」は ぜんぶ のときだけ（作品展示の「全体から ぜんぶ けす」と おなじ）。
 // =====================================================================
@@ -11877,7 +11792,7 @@ async function exClearOwnWhere(test){
     exShareSync();
 }
 
-// kind："gal"（メイン画面の「のこした さくひん」）／"tenji"（管理用の「てんじの さくひん」）で 中身を かえる
+// kind："gal"（メイン画面の「さくひんの ファイル」）／"tenji"（管理用の「てんじの さくひん」）で 中身を かえる
 (function(){
     const modal = document.getElementById("worksModal");
     const tenjiBtn = document.getElementById("worksBtn"), galBtn = document.getElementById("galWorksBtn");
