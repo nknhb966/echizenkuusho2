@@ -12,7 +12,7 @@ index.html は、まずこのフォルダのファイルを読み込みます。
 
 ファイル                 中身                                   ライセンス
 three.module.min.js      three.js r160（3D表示）                MIT（Copyright 2010-2023 Three.js Authors）
-ARButton.js              three.js r160 の ARButton（VR の入口）   MIT（同上）
+ARButton.js              three.js r160 の ARButton（AR の入口）   MIT（同上）
 qrcode.module.js         qrcode-generator 1.4.4（QRコード作成）   MIT（Copyright (c) 2009 Kazuhiko Arase）
                          ※ ES モジュールとして読めるよう、最後に「export default qrcode;」を1行追記
 
