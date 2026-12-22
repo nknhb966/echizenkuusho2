@@ -789,11 +789,11 @@ body.scr-view #scrUI .scr-bottom, body.scr-view #scrUI .scr-ink { display: none;
 }
 #scrUI .scr-view-bar .scr-btn[hidden] { display: none; }
 body:not(.scr-view) #scrUI .scr-view-bar { display: none; }
-/* キービジュアル：書き出す範囲の枠（外を暗く）と、大きさ・ほぞん のボタン */
+/* キービジュアル：書き出す範囲の枠（外を暗く）と、大きさ・さくひん あり／なし・ほぞん のボタン */
 #scrUI .kv-frame { position: absolute; border: 2px solid #e8c86a; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; }
 #scrUI .kv-panel {
   position: absolute; right: max(10px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 50px);
-  display: flex; gap: 6px; pointer-events: none;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: calc(100vw - 20px); pointer-events: none;
 }
 #scrUI .kv-frame[hidden], #scrUI .kv-panel[hidden] { display: none; }
 body.scr-view .scr-help-draw, body:not(.scr-view) .scr-help-view { display: none; }
@@ -1405,7 +1405,7 @@ THE SOFTWARE.</pre></details>
     <button type="button" class="scr-btn scr-tool" id="scrGalleryBtn"><span class="scr-ico">🖼️</span><span class="scr-lbl">ギャラリー</span></button>
     <button type="button" class="scr-btn scr-tool" id="scrReplayBtn" hidden><span class="scr-ico">▶️</span><span class="scr-lbl">もういちど</span></button>
   </div>
-  <!-- さくひんてんじを みる：下の列（まんなか・作品の数・キービジュアル）と、キービジュアルの枠・大きさ -->
+  <!-- さくひんてんじを みる：下の列（まんなか・作品の数・キービジュアル）と、キービジュアルの枠・大きさ・さくひん あり／なし -->
   <div class="scr-view-bar">
     <button type="button" class="scr-btn scr-pill" id="scrCenterBtn">⊙ まんなか</button>
     <div class="scr-view-cap" id="scrViewCap" aria-live="polite"></div>
@@ -1415,6 +1415,7 @@ THE SOFTWARE.</pre></details>
   <div class="kv-panel" id="kvPanel" hidden>
     <button type="button" class="scr-btn scr-pill" data-kv="a3">A3 たて</button>
     <button type="button" class="scr-btn scr-pill" data-kv="web">Web 16:9</button>
+    <button type="button" class="scr-btn scr-pill" id="kvWorksBtn" aria-pressed="true">🖼️ さくひん あり</button>
     <button type="button" class="scr-btn scr-pill" id="kvPresetBtn">✨ おすすめ</button>
     <button type="button" class="scr-btn scr-pill" id="kvSaveBtn">💾 ほぞん</button>
   </div>
@@ -8754,13 +8755,18 @@ const VIEW_FLY_MS = 600;                // 「⊙ まんなか」へ動く時間
 const VIEW_KV = new URLSearchParams(location.search).has("kv");
 // vfov：枠の たての画角（度）。画面の大きさに よらず 同じ写り方にする。
 // presets：おすすめの構図 [x, y, z, 左右の向き, 上下の向き]（輪の中心・目の高さが原点。「✨ おすすめ」で 順に切りかえ）
+// bare：「🖼️ さくひん なし」のときの おすすめの構図（まわりに 作品が ないので、お手本の字を 主役にする）
 const KV_SIZES = {
     a3:  { w: 3508, h: 4961, label: "A3たて", vfov: 80,      // A3 縦・300dpi
            presets: [[0, -0.25, 1.35, 0, 0.10],                  // 輪の中から 少し見上げる：お手本が 主役、まわりを 作品が かこむ
-                     [0, 1.6, 6.8, 0, -0.2]] },                  // 輪の外の 少し上から：灯籠のような 作品の輪。上と下に 文字を置ける
+                     [0, 1.6, 6.8, 0, -0.2]],                    // 輪の外の 少し上から：灯籠のような 作品の輪。上と下に 文字を置ける
+           bare:    [[0, -0.35, 1.1, 0, 0.14],                   // 字の 少し下から 見上げる：夜空に 字が うかぶ。上と下に 文字を置ける
+                     [0, 0.6, 1.7, 0, -0.42]] },                 // ななめ上から 見下ろす：床の 金の輪の上に 字が うかぶ
     web: { w: 3840, h: 2160, label: "Web16x9", vfov: 60,     // 16:9・4K
            presets: [[0, -1.2, 7.8, 0, 0.14],                    // 輪の外の 低い位置から：地平線の光に 作品の輪が うかぶ。左右に 文字を置ける
-                     [0, -0.1, 1.9, 0, 0.02]] }                  // 輪の中から 見わたす：作品に かこまれる 体験そのもの
+                     [0, -0.1, 1.9, 0, 0.02]],                   // 輪の中から 見わたす：作品に かこまれる 体験そのもの
+           bare:    [[0, -0.15, 1.3, 0, 0.06],                   // 正面から：地平線の光を 背に 字が うかぶ。左右に 文字を置ける
+                     [0, -0.95, 2.5, 0, 0.30]] }                 // 低い位置から：金の輪と 地平線の上に 字が うかぶ
 };
 const KV_TILE = 1024;                   // 書き出すときは この大きさ（px）ずつ 分けて描く
 const KV_SAMPLES = 4;                   // 書き出すときのアンチエイリアス（MSAA）
@@ -8830,7 +8836,8 @@ let viewPlane = null, viewMats = [];
 let viewCount = 0;               // 並べた作品の数（くりかえす前）
 let viewFly = null;              // 「⊙ まんなか」・おすすめの構図へ動いている { from, to, fromYaw, toYaw, fromPitch, toPitch, t0 }
 let kvOn = false, kvSize = "a3", kvBusy = false;
-const kvPresetNext = { a3: 0, web: 0 };   // 「✨ おすすめ」で 次に使う構図
+let kvWorks = true;              // キービジュアル：まわりの作品を 写す（「🖼️ さくひん なし」で false）
+const kvPresetNext = {};         // 「✨ おすすめ」で 次に使う構図（大きさ・さくひん あり／なし ごと）
 let kvInk = null;                // キービジュアル：輪の中心に浮かべる お手本（黒い墨）
 let scrTouchLock = false;        // 2本指の操作のあと、指を全部離すまで書かない
 let scrPinchMid = { x: 0, y: 0 }, scrPinchDist = 0;
@@ -8880,6 +8887,7 @@ const scrEl = {
     kvPanel: document.getElementById("kvPanel"),
     kvFrame: document.getElementById("kvFrame"),
     kvSave: document.getElementById("kvSaveBtn"),
+    kvWorks: document.getElementById("kvWorksBtn"),
     kvPreset: document.getElementById("kvPresetBtn"),
     help: document.getElementById("scrHelpModal")
 };
@@ -9845,6 +9853,7 @@ function viewStart(){
 }
 
 function viewStop(){
+    kvSetOn(false);   // 先に とじる（作品の輪の表示を もどしてから かくす）
     if(viewSaved){
         textGroup.visible = viewSaved.ink;
         if(guideMesh && viewSaved.guide !== null) guideMesh.visible = viewSaved.guide;
@@ -9855,7 +9864,6 @@ function viewStop(){
     if(viewGroup) viewGroup.visible = false;
     if(kvInk) kvInk.visible = false;
     viewFly = null;
-    kvSetOn(false);
 }
 
 // 36の枠に どの作品を置くか（作品の番号 0〜n-1 を返す）。
@@ -9897,6 +9905,7 @@ function viewLayout(){
     if(!viewGroup){
         viewGroup = new THREE.Group();
         viewPlane = new THREE.PlaneGeometry(1, 1);
+        viewGroup.visible = !kvOn || kvWorks;
         scene.add(viewGroup);
     }
     for(const g of viewGroup.children.slice()) viewGroup.remove(g);
@@ -9973,6 +9982,7 @@ function viewTick(){
 
 // ===== キービジュアル（管理者用）=====
 // 「📷 キービジュアル」で 大きさ（A3たて／Web16:9）を選ぶと、画面に その枠が出る（画角は 大きさごとに決まっている）。
+// 「🖼️ さくひん あり／なし」で、まわりの作品を 写すか どうかを 切りかえる（なし でも 空・床・金の輪・金の粒は 写す）。
 // 「✨ おすすめ」で おすすめの構図へ動き、操作で ととのえて「💾 ほぞん」で PNG を保存する。
 // 枠の中と同じ見え方で、決めた大きさに 描きなおす（KV_TILE ずつ 分けて描いて つなぎ、四すみを 少し暗くする）。
 // 輪の中心には お手本を黒い墨で浮かべる
@@ -9982,6 +9992,7 @@ function kvSetOn(on){
     scrEl.kvFrame.hidden = !kvOn;
     scrEl.kvBtn.classList.toggle("on", kvOn);
     for(const b of scrEl.kvPanel.querySelectorAll("[data-kv]")) b.classList.toggle("on", b.dataset.kv === kvSize);
+    kvApplyWorks();
     if(kvOn) kvShowFrame();
     if(screenMode){   // 画角（キービジュアルの枠に合わせる／もどす）
         scrComputeFit();
@@ -9989,10 +10000,25 @@ function kvSetOn(on){
     }
 }
 
-// 「✨ おすすめ」：いまの大きさの おすすめの構図へ（押すたびに 次の構図）
+// まわりの作品の 表示（「さくひん なし」は キービジュアルの枠が 出ているあいだだけ。とじると 作品が もどる）
+function kvApplyWorks(){
+    scrEl.kvWorks.textContent = kvWorks ? "🖼️ さくひん あり" : "🖼️ さくひん なし";
+    scrEl.kvWorks.setAttribute("aria-pressed", String(kvWorks));
+    if(viewGroup) viewGroup.visible = !kvOn || kvWorks;
+}
+
+function kvToggleWorks(){
+    kvWorks = !kvWorks;
+    kvApplyWorks();
+    scrToast(kvWorks ? "まわりの さくひんを うつします" : "まわりの さくひんを うつしません（「✨ おすすめ」も さくひん なし用に）", 2200);
+}
+
+// 「✨ おすすめ」：いまの大きさ・さくひん あり／なし の おすすめの構図へ（押すたびに 次の構図）
 function kvNextPreset(){
-    const list = KV_SIZES[kvSize].presets, i = kvPresetNext[kvSize] % list.length;
-    kvPresetNext[kvSize] = i + 1;
+    const key = kvSize + (kvWorks ? "" : "_bare");
+    const list = kvWorks ? KV_SIZES[kvSize].presets : KV_SIZES[kvSize].bare;
+    const i = (kvPresetNext[key] || 0) % list.length;
+    kvPresetNext[key] = i + 1;
     viewFlyTo(...list[i]);
     scrToast(`おすすめの構図 ${i + 1}／${list.length}`, 1800);
 }
@@ -10101,11 +10127,12 @@ async function kvSave(){
     kvBusy = true;
     scrEl.kvSave.disabled = true;
     const size = KV_SIZES[kvSize];
-    scrToast(`${size.label}（${size.w}×${size.h}）を つくっています…`, 60000);
+    scrToast(`${size.label}${kvWorks ? "" : "・さくひん なし"}（${size.w}×${size.h}）を つくっています…`, 60000);
     await new Promise(res => setTimeout(res, 50));   // 案内を 先に出す
     try {
         const blob = await kvRender(size.w, size.h);
-        const name = buildTimestampedFilename().replace(/_kuusho\.json$/, `_kuusho_kv_${kvSize}_${size.w}x${size.h}.png`);
+        const tag = kvSize + (kvWorks ? "" : "_noworks");   // さくひん なし は ファイル名で 見分けられるように
+        const name = buildTimestampedFilename().replace(/_kuusho\.json$/, `_kuusho_kv_${tag}_${size.w}x${size.h}.png`);
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = name; a.style.display = "none";
@@ -10136,6 +10163,7 @@ async function kvSave(){
         b.addEventListener("click", () => { kvSize = b.dataset.kv; kvSetOn(true); });
     }
     scrEl.kvSave.addEventListener("click", kvSave);
+    scrEl.kvWorks.addEventListener("click", kvToggleWorks);
     scrEl.kvPreset.addEventListener("click", kvNextPreset);
     scrEl.rotate.addEventListener("click", () => {
         scrSetRotate(!scrRotateOn);
