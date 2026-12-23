@@ -789,7 +789,7 @@ body.scr-view #scrUI .scr-bottom, body.scr-view #scrUI .scr-ink { display: none;
 }
 #scrUI .scr-view-bar .scr-btn[hidden] { display: none; }
 body:not(.scr-view) #scrUI .scr-view-bar { display: none; }
-/* キービジュアル：書き出す範囲の枠（外を暗く）と、大きさ・さくひん あり／なし・まん中の字・ほぞん のボタン */
+/* キービジュアル：書き出す範囲の枠（外を暗く）と、大きさ・さくひん あり／なし・まん中の字・ひかり あり／なし・ほぞん のボタン */
 #scrUI .kv-frame { position: absolute; border: 2px solid #e8c86a; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; }
 #scrUI .kv-panel {
   position: absolute; right: max(10px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 50px);
@@ -1405,7 +1405,7 @@ THE SOFTWARE.</pre></details>
     <button type="button" class="scr-btn scr-tool" id="scrGalleryBtn"><span class="scr-ico">🖼️</span><span class="scr-lbl">ギャラリー</span></button>
     <button type="button" class="scr-btn scr-tool" id="scrReplayBtn" hidden><span class="scr-ico">▶️</span><span class="scr-lbl">もういちど</span></button>
   </div>
-  <!-- さくひんてんじを みる：下の列（まんなか・作品の数・キービジュアル）と、キービジュアルの枠・大きさ・さくひん あり／なし・まん中の字 -->
+  <!-- さくひんてんじを みる：下の列（まんなか・作品の数・キービジュアル）と、キービジュアルの枠・大きさ・さくひん あり／なし・まん中の字・ひかり あり／なし -->
   <div class="scr-view-bar">
     <button type="button" class="scr-btn scr-pill" id="scrCenterBtn">⊙ まんなか</button>
     <div class="scr-view-cap" id="scrViewCap" aria-live="polite"></div>
@@ -1417,6 +1417,7 @@ THE SOFTWARE.</pre></details>
     <button type="button" class="scr-btn scr-pill" data-kv="web">Web 16:9</button>
     <button type="button" class="scr-btn scr-pill" id="kvWorksBtn" aria-pressed="true">🖼️ さくひん あり</button>
     <button type="button" class="scr-btn scr-pill" id="kvTextBtn">🖌️ おてほん</button>
+    <button type="button" class="scr-btn scr-pill" id="kvGlowBtn" aria-pressed="true">💡 ひかり あり</button>
     <button type="button" class="scr-btn scr-pill" id="kvPresetBtn">✨ おすすめ</button>
     <button type="button" class="scr-btn scr-pill" id="kvSaveBtn">💾 ほぞん</button>
   </div>
@@ -8771,7 +8772,7 @@ const KV_SIZES = {
 };
 const KV_ECHIZEN_FILE = "./echizen.json";   // 「🖌️ 越前市」のときの まん中の字（たて書きの「越前市」。お手本と同じ形の JSON）
 const KV_ECHIZEN_H = 0.9;               // 「越前市」は この高さ（m）に そろえる（まわりの作品と同じ高さ）
-// まん中の字の うしろの やわらかい光（後ろの作品と 字が まざって 見にくく ならないように。さくひん あり のときだけ）
+// まん中の字の うしろの やわらかい光（後ろの作品と 字が まざって 見にくく ならないように。「💡 ひかり あり／なし」で 切りかえ）
 const KV_GLOW_ALPHA = 0.92;             // 光の 中心の こさ（0〜1）
 const KV_GLOW_BACK = 0.35;              // 字より この m だけ 奥に置く（字に 重なる ところは 字が 前に出る）
 const KV_GLOW_PAD = 1.15;               // 光の はば：字の はば ＋ 字の高さ × これ
@@ -8851,6 +8852,7 @@ let kvText = "guide";            // キービジュアル：まん中の字（"g
 let kvEchizen = null;            // キービジュアル：輪の中心に浮かべる「越前市」（はじめて えらんだときに 読みこむ）
 let kvEchizenLoading = null;     // 「越前市」を 読みこみ中の Promise
 let kvGlow = null;               // キービジュアル：まん中の字の うしろの 光（はじめて 使うときに 作る）
+let kvGlowOn = true;             // キービジュアル：うしろの光を 出す（「💡 ひかり なし」で false）
 let scrTouchLock = false;        // 2本指の操作のあと、指を全部離すまで書かない
 let scrPinchMid = { x: 0, y: 0 }, scrPinchDist = 0;
 let scrPinchAng = 0, scrTwistAcc = 0, scrTwistOn = false;
@@ -8901,6 +8903,7 @@ const scrEl = {
     kvSave: document.getElementById("kvSaveBtn"),
     kvWorks: document.getElementById("kvWorksBtn"),
     kvText: document.getElementById("kvTextBtn"),
+    kvGlowBtn: document.getElementById("kvGlowBtn"),
     kvPreset: document.getElementById("kvPresetBtn"),
     help: document.getElementById("scrHelpModal")
 };
@@ -10000,7 +10003,7 @@ function viewTick(){
 // 「✨ おすすめ」で おすすめの構図へ動き、操作で ととのえて「💾 ほぞん」で PNG を保存する。
 // 枠の中と同じ見え方で、決めた大きさに 描きなおす（KV_TILE ずつ 分けて描いて つなぎ、四すみを 少し暗くする）。
 // 輪の中心には お手本を黒い墨で浮かべる（「🖌️ おてほん／越前市」で たて書きの「越前市」に 切りかえられる）。
-// さくひん あり のときは、字の うしろに やわらかい光を置いて、後ろの作品と 字が まざらないようにする
+// 字の うしろに やわらかい光を置いて、後ろの作品と 字が まざらないようにする（「💡 ひかり あり／なし」で 切りかえ。はじめは あり）
 function kvSetOn(on){
     kvOn = on && VIEW_KV;
     scrEl.kvPanel.hidden = !kvOn;
@@ -10131,10 +10134,13 @@ function kvGlowEnsure(){
     kvGlow = mesh;
 }
 
-// うしろの光は、キービジュアルの枠が 出ていて「さくひん あり」のときだけ。大きさは いまの まん中の字に 合わせる
+// うしろの光は、キービジュアルの枠が 出ていて「💡 ひかり あり」のときだけ（さくひん あり／なし には よらない）。
+// 大きさは いまの まん中の字に 合わせる
 function kvGlowUpdate(){
+    scrEl.kvGlowBtn.textContent = kvGlowOn ? "💡 ひかり あり" : "💡 ひかり なし";
+    scrEl.kvGlowBtn.setAttribute("aria-pressed", String(kvGlowOn));
     const ink = kvText === "echizen" ? kvEchizen : kvInk;
-    const on = scrView && kvOn && kvWorks && !!ink;
+    const on = scrView && kvOn && kvGlowOn && !!ink;
     if(on) kvGlowEnsure();
     if(!kvGlow) return;
     kvGlow.visible = on;
@@ -10142,6 +10148,13 @@ function kvGlowUpdate(){
         const sz = ink.userData.kvSize;
         kvGlow.scale.set(sz.w + sz.h * KV_GLOW_PAD, sz.h * KV_GLOW_H, 1);
     }
+}
+
+// 「💡 ひかり あり／なし」：まん中の字の うしろの光を 切りかえる
+function kvToggleGlow(){
+    kvGlowOn = !kvGlowOn;
+    kvGlowUpdate();
+    scrToast(kvGlowOn ? "字の うしろを 光らせます" : "字の うしろを 光らせません", 1800);
 }
 
 function kvInkEnsure(){
@@ -10245,12 +10258,12 @@ async function kvSave(){
     kvBusy = true;
     scrEl.kvSave.disabled = true;
     const size = KV_SIZES[kvSize];
-    scrToast(`${size.label}${kvText === "echizen" ? "・越前市" : ""}${kvWorks ? "" : "・さくひん なし"}（${size.w}×${size.h}）を つくっています…`, 60000);
+    scrToast(`${size.label}${kvText === "echizen" ? "・越前市" : ""}${kvWorks ? "" : "・さくひん なし"}${kvGlowOn ? "" : "・ひかり なし"}（${size.w}×${size.h}）を つくっています…`, 60000);
     await new Promise(res => setTimeout(res, 50));   // 案内を 先に出す
     try {
         const blob = await kvRender(size.w, size.h);
-        // 越前市・さくひん なし は ファイル名で 見分けられるように
-        const tag = kvSize + (kvText === "echizen" ? "_echizen" : "") + (kvWorks ? "" : "_noworks");
+        // 越前市・さくひん なし・ひかり なし は ファイル名で 見分けられるように
+        const tag = kvSize + (kvText === "echizen" ? "_echizen" : "") + (kvWorks ? "" : "_noworks") + (kvGlowOn ? "" : "_noglow");
         const name = buildTimestampedFilename().replace(/_kuusho\.json$/, `_kuusho_kv_${tag}_${size.w}x${size.h}.png`);
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -10284,6 +10297,7 @@ async function kvSave(){
     scrEl.kvSave.addEventListener("click", kvSave);
     scrEl.kvWorks.addEventListener("click", kvToggleWorks);
     scrEl.kvText.addEventListener("click", kvToggleText);
+    scrEl.kvGlowBtn.addEventListener("click", kvToggleGlow);
     scrEl.kvPreset.addEventListener("click", kvNextPreset);
     scrEl.rotate.addEventListener("click", () => {
         scrSetRotate(!scrRotateOn);
