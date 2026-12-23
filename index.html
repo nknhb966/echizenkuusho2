@@ -8771,6 +8771,11 @@ const KV_SIZES = {
 };
 const KV_ECHIZEN_FILE = "./echizen.json";   // 「🖌️ 越前市」のときの まん中の字（たて書きの「越前市」。お手本と同じ形の JSON）
 const KV_ECHIZEN_H = 0.9;               // 「越前市」は この高さ（m）に そろえる（まわりの作品と同じ高さ）
+// まん中の字の うしろの やわらかい光（後ろの作品と 字が まざって 見にくく ならないように。さくひん あり のときだけ）
+const KV_GLOW_ALPHA = 0.92;             // 光の 中心の こさ（0〜1）
+const KV_GLOW_BACK = 0.35;              // 字より この m だけ 奥に置く（字に 重なる ところは 字が 前に出る）
+const KV_GLOW_PAD = 1.15;               // 光の はば：字の はば ＋ 字の高さ × これ
+const KV_GLOW_H = 2.2;                  // 光の 高さ：字の高さ × これ
 const KV_TILE = 1024;                   // 書き出すときは この大きさ（px）ずつ 分けて描く
 const KV_SAMPLES = 4;                   // 書き出すときのアンチエイリアス（MSAA）
 const KV_FRAME_MARGIN = { top: 64, bottom: 76, side: 16 };   // 画面に出す枠の まわりの余白（上下のボタンのぶん）
@@ -8845,6 +8850,7 @@ let kvInk = null;                // キービジュアル：輪の中心に浮�
 let kvText = "guide";            // キービジュアル：まん中の字（"guide"＝お手本／"echizen"＝越前市）
 let kvEchizen = null;            // キービジュアル：輪の中心に浮かべる「越前市」（はじめて えらんだときに 読みこむ）
 let kvEchizenLoading = null;     // 「越前市」を 読みこみ中の Promise
+let kvGlow = null;               // キービジュアル：まん中の字の うしろの 光（はじめて 使うときに 作る）
 let scrTouchLock = false;        // 2本指の操作のあと、指を全部離すまで書かない
 let scrPinchMid = { x: 0, y: 0 }, scrPinchDist = 0;
 let scrPinchAng = 0, scrTwistAcc = 0, scrTwistOn = false;
@@ -9993,7 +9999,8 @@ function viewTick(){
 // 「🖼️ さくひん あり／なし」で、まわりの作品を 写すか どうかを 切りかえる（なし でも 空・床・金の輪・金の粒は 写す）。
 // 「✨ おすすめ」で おすすめの構図へ動き、操作で ととのえて「💾 ほぞん」で PNG を保存する。
 // 枠の中と同じ見え方で、決めた大きさに 描きなおす（KV_TILE ずつ 分けて描いて つなぎ、四すみを 少し暗くする）。
-// 輪の中心には お手本を黒い墨で浮かべる（「🖌️ おてほん／越前市」で たて書きの「越前市」に 切りかえられる）
+// 輪の中心には お手本を黒い墨で浮かべる（「🖌️ おてほん／越前市」で たて書きの「越前市」に 切りかえられる）。
+// さくひん あり のときは、字の うしろに やわらかい光を置いて、後ろの作品と 字が まざらないようにする
 function kvSetOn(on){
     kvOn = on && VIEW_KV;
     scrEl.kvPanel.hidden = !kvOn;
@@ -10013,6 +10020,7 @@ function kvApplyWorks(){
     scrEl.kvWorks.textContent = kvWorks ? "🖼️ さくひん あり" : "🖼️ さくひん なし";
     scrEl.kvWorks.setAttribute("aria-pressed", String(kvWorks));
     if(viewGroup) viewGroup.visible = !kvOn || kvWorks;
+    kvGlowUpdate();
 }
 
 function kvToggleWorks(){
@@ -10076,6 +10084,7 @@ function kvBuildInk(data, height){
     if(!isFinite(lo.x)) return null;
     const c = lo.clone().add(hi).multiplyScalar(0.5);
     const s = height ? height / Math.max(1e-6, hi.y - lo.y) : 1;
+    const size = { w: (hi.x - lo.x) * s, h: (hi.y - lo.y) * s };   // うしろの光の 大きさに 使う
     const off = new THREE.Matrix4().makeScale(s, s, s).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z));
     const m = new THREE.Matrix4();
     const mesh = new THREE.InstancedMesh(inkGeometry, inkMaterial, n);
@@ -10088,8 +10097,51 @@ function kvBuildInk(data, height){
     if(mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.frustumCulled = false;
     mesh.visible = false;
+    mesh.userData.kvSize = size;
     scene.add(mesh);
     return mesh;
+}
+
+// まん中の字の うしろの光：まるく ぼかした 白い光の板を、描くたびに カメラへ 向けて 字の 少し奥に置く
+function kvGlowEnsure(){
+    if(kvGlow) return;
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, `rgba(255,246,226,${KV_GLOW_ALPHA})`);
+    gr.addColorStop(0.5, `rgba(255,242,218,${KV_GLOW_ALPHA * 0.7})`);
+    gr.addColorStop(0.8, `rgba(255,236,205,${KV_GLOW_ALPHA * 0.25})`);
+    gr.addColorStop(1, "rgba(255,236,205,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+    const camPos = new THREE.Vector3();
+    mesh.onBeforeRender = (r, s, cam) => {   // 字の まん中は 原点
+        cam.getWorldPosition(camPos);
+        mesh.position.copy(camPos).normalize().multiplyScalar(-KV_GLOW_BACK);
+        cam.getWorldQuaternion(mesh.quaternion);
+        mesh.updateMatrixWorld();
+    };
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    scene.add(mesh);
+    kvGlow = mesh;
+}
+
+// うしろの光は、キービジュアルの枠が 出ていて「さくひん あり」のときだけ。大きさは いまの まん中の字に 合わせる
+function kvGlowUpdate(){
+    const ink = kvText === "echizen" ? kvEchizen : kvInk;
+    const on = scrView && kvOn && kvWorks && !!ink;
+    if(on) kvGlowEnsure();
+    if(!kvGlow) return;
+    kvGlow.visible = on;
+    if(on){
+        const sz = ink.userData.kvSize;
+        kvGlow.scale.set(sz.w + sz.h * KV_GLOW_PAD, sz.h * KV_GLOW_H, 1);
+    }
 }
 
 function kvInkEnsure(){
@@ -10126,6 +10178,7 @@ function kvApplyText(){
     scrEl.kvText.textContent = kvText === "echizen" ? "🖌️ 越前市" : "🖌️ おてほん";
     if(kvInk) kvInk.visible = scrView && kvText === "guide";
     if(kvEchizen) kvEchizen.visible = scrView && kvText === "echizen";
+    kvGlowUpdate();
 }
 
 // 「🖌️ おてほん／越前市」：まん中の字を 切りかえる
